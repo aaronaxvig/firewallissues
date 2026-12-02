@@ -1,0 +1,236 @@
+<table class="table colsep rowsep table-striped">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead" data-sticky-top="61.2" style="top: 61.2px">
+    <tr class="row">
+      <th class="entry">
+        <div class="p">Issue ID</div>
+      </th>
+      <th class="entry">
+        <div class="p">Description</div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-16047</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints connected only over Wi-Fi,
+          the <span class="ph">Prisma Agent</span> did not enroll and reported
+          "Agent failed to enroll: No Network Available" even though the
+          endpoint had internet access. This occurred when Windows appended an
+          instance number (for example, #2) to the name of the Wi-Fi adapter, so
+          the agent did not recognize the adapter as a physical Wi-Fi adapter.
+          With this fix, the agent recognizes these Wi-Fi adapters and enrolls
+          normally.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15946</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on macOS endpoints, enrollment did not complete
+          after the device woke from sleep or the network changed. The
+          <span class="ph">Prisma Agent</span> displayed error 8721 and
+          unenrolled. This occurred when a request to the enrollment service
+          timed out on a reused connection and the retry also timed out
+          immediately. With this fix, the agent retries the request on a new
+          connection with a new time limit, and enrollment completes.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15719</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints, the
+          <span class="ph">Prisma Agent</span> continued to show the previous
+          user as signed in after a different user signed in. This occurred when
+          the sign-in sessions of multiple users were active at the same time
+          and the authentication result reached the wrong user session. With
+          this fix, the agent sends authentication messages to the correct user
+          session and identifies the active user after a user switch.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15670</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints, the
+          <span class="ph">Prisma Agent</span> service stopped unexpectedly
+          after the device resumed from modern standby, and the agent displayed
+          a "service unavailable" page until you restarted the endpoint. With
+          this fix, the agent service remains available after the device resumes
+          from modern standby.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15644</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on macOS endpoints, the
+          <span class="ph">Prisma Agent</span> took longer than expected to
+          reconnect after the device woke from sleep or was unlocked. This
+          occurred because the agent sent the prelogin request to the inner
+          gateway of a network load balancer (NLB) deployment. With this fix,
+          the agent reconnects without this delay.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15632</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints, signing in with the
+          <span class="ph">Prisma Agent</span> sign-in option after a restart or
+          logout ended with the error "The parameter is incorrect." This
+          occurred on hybrid Microsoft Entra ID and Active Directory Federation
+          Services (AD FS) environments where Windows doesn't display the last
+          signed-in user, so users typed their username and password. With this
+          fix, the agent submits the typed credentials in a format that Windows
+          accepts for domain accounts, and sign-in completes.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15599</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints with the
+          <span class="ph">Prisma Agent</span> enabled but disconnected,
+          connecting a third-party F5 VPN client caused traffic to loop between
+          the agent and the F5 VPN client. Users lost access to internal and
+          external destinations until you disabled the agent. With this fix, the
+          agent bypasses F5 VPN client traffic, so the F5 VPN client connects
+          and passes traffic normally.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15587</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints in pre-logon mode, the
+          <span class="ph">Prisma Agent</span> did not connect to a gateway and
+          reported that no network was available. This occurred when Windows
+          appended an instance number to the name of the Wi-Fi adapter, so the
+          agent did not detect the adapter. With this fix, the agent detects the
+          Wi-Fi adapter and connects to the gateway.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15571</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on macOS endpoints, connections to some HTTPS
+          destinations ended with a "Network is down" error in browsers and
+          command-line tools, while the same destinations worked on Windows.
+          With this fix, the <span class="ph">Prisma Agent</span> closes these
+          connections correctly and the connections complete.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15389</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on macOS endpoints, connection attempts did not
+          complete and the <span class="ph">Prisma Agent</span> reported "Failed
+          to get location" when certificate lookups in the macOS keychain timed
+          out. With this fix, the agent returns an error after a keychain lookup
+          timeout without repeating the lookup, and connection attempts
+          complete.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-15301</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on Windows endpoints, Endpoint DLP did not
+          install when you reinstalled the
+          <span class="ph">Prisma Agent</span> with the full MSI package after
+          an earlier Endpoint DLP uninstall did not complete. With this fix, the
+          agent detects the incomplete uninstall and installs Endpoint DLP.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-11469</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on macOS endpoints, the
+          <span class="ph">Prisma Agent</span> service used about 89% of CPU
+          while <span class="ph">Advanced DNS Security</span> was unreachable,
+          which triggered a macOS CPU resource diagnostic. With this fix, the
+          agent retries the connection at a longer interval and CPU use stays
+          low.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PANG-9332</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on macOS endpoints, the
+          <span class="ph">Prisma Agent</span>
+          displayed a "Captive Portal Detected" message and required you to
+          click
+          <span class="ph uicontrol">Connect</span> after the device woke from
+          sleep on a network that has no captive portal. This occurred because
+          the captive portal check ended as the device went to sleep. With this
+          fix, the agent completes the captive portal check after wake and no
+          longer displays the message.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
