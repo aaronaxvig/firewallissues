@@ -1,0 +1,187 @@
+<table class="table colsep rowsep table-striped">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row">
+      <th class="entry">
+        <div class="p">Issue ID</div>
+      </th>
+      <th class="entry">
+        <div class="p">Description</div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixes were made to address the following CVEs:
+          <ul id="pan_os_11_1_6_h43_addressed_issues_ul-dec-cves" class="ul">
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0343"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0343</a
+              >
+            </li>
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0342"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0342</a
+              >
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-341061</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-3410 firewalls only</tt>) Fixed an issue where a
+          Next-Generation Firewall (NGFW) would become unresponsive during the
+          post-upgrade reboot process when an upgrade was initiated by extended
+          security orchestration, automation, and response (XSOAR), which
+          required manual intervention to restore functionality. With this fix,
+          the firewall reboots as expected after an upgrade.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-333238</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">VM Panorama appliances only</tt>) Fixed an issue
+          where the configuration daemon experienced increasing memory
+          utilization, which would eventually impact management plane stability.
+          With this fix, the configuration daemon now maintains stable memory
+          usage.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-333060</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5400 Series firewalls only</tt>) Fixed an issue
+          where firewalls experienced reduced performance during application
+          identification. With this fix, application identification performance
+          is restored.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-326705</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where high CPU utilization occurred on one of the CPU
+          cores.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-317126</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Firewalls in active/passive HA configuration only</tt
+          >) Fixed an issue where the running configuration incorrectly
+          displayed an "out of sync" status and different MD5 values between HA
+          peers, which led to misrepresentation of the synchronization state
+          even when configuration changes were successfully applied to the
+          passive firewall. With this fix, the synchronization status accurately
+          reflects the configuration state between HA peers.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-303663</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on the firewall where SolarWinds monitoring systems
+          reported 100% usage for
+          <span class="ph systemoutput"
+            >Slot1 Data Processor-0 Hardware Packet Buffers</span
+          >
+          due to an inaccurate reported packet buffer.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-301942</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where WildFire logs intermittently displayed an
+          incorrect <span class="ph uicontrol">block</span> action for file
+          transfers, even when the WildFire verdict was benign, no threats were
+          detected, and the file downloaded successfully.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-274907</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where
+          <span class="ph uicontrol">Config Audit Commit Date</span> displayed
+          the timestamp of the configuration edit instead of the commit time.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p">PAN-267128</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall dropped packets if the log rate
+          exceeded the configured maximum log rate.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

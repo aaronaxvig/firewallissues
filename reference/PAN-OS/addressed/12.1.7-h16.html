@@ -1,0 +1,123 @@
+<table class="table colsep rowsep table-striped">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row">
+      <th class="entry">
+        <div class="p">Issue ID</div>
+      </th>
+      <th class="entry">
+        <div class="p">Description</div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixes were made to address the following CVEs:
+          <ul
+            id="pan_os_12_1_7_h16_addressed_issues_ul-cve-12-1-7-h16"
+            class="ul"
+          >
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0343"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0343</a
+              >
+            </li>
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0342"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0342</a
+              >
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-342135</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-7500 firewalls only) Fixed an issue where firewalls experienced
+          high session resource utilization on Network Processing Card (NPC)
+          dataplane cards, which occurred because IPTRAILER exception packets
+          created sessions on the NPC instead of the Data Processing Card (DPC).
+          With this fix, sessions are correctly processed, preventing excessive
+          resource utilization on the NPC.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-341482</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-7500 firewalls only) Fixed an issue where the MPC console baud
+          rate changed from the default 115200, which prevented console access
+          at that rate. With this fix, the MPC console stays at the default baud
+          rate of 115200.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-329518</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Panorama Monitor tab and CLI output were
+          blank and Elasticsearch entered a restart loop, which occurred after
+          upgrading Panorama to a specific PAN-OS version. With this fix,
+          Elasticsearch operates stably, and log data displays correctly in the
+          Monitor tab and CLI.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-324336</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where GlobalProtect iOS users were unable to connect
+          due to the firewall incorrectly reporting that the maximum number of
+          users was exceeded, even when the actual number of active users was
+          below the configured limit.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-310214</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where changing the High Availability (HA) passive link
+          status mode through the user interface (UI) failed to apply the
+          configuration. With this fix, the UI correctly updates the passive
+          link status.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

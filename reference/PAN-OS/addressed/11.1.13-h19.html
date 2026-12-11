@@ -1,0 +1,416 @@
+<table class="table colsep rowsep table-striped">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixes were made to address the following CVEs:
+          <ul
+            id="pan-os-11-1-13-h19-addressed-issues_ul-juq_ovx_rjl"
+            class="ul"
+          >
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0343"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0343</a
+              >
+            </li>
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0342"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0342</a
+              >
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-257229</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the XML API incorrectly imported certificates
+          into the shared location instead of the specified virtual system
+          (vsys) when the
+          <span class="ph codeph">target-tpl-vsys</span> parameter was used for
+          Panorama™ template certificate imports. With this fix, the XML API now
+          correctly imports certificates into the intended virtual system.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-278854</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a commit push of an advanced device object from
+          Panorama to a firewall running a lower software version would fail,
+          which occurred when the advanced device object was not bound to a
+          security policy and resulted in a validation error. With this fix,
+          such commit operations complete successfully.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-313787</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where some system log filters with the
+          <span class="ph codeph">eventid</span> operator for a BGP event did
+          not work.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-317126</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Firewalls in active/passive HA configuration only</tt
+          >) Fixed an issue where the running configuration incorrectly
+          displayed an "out of sync" status and different MD5 values between HA
+          peers, which led to misrepresentation of the synchronization state
+          even when configuration changes were successfully applied to the
+          passive firewall. With this fix, the synchronization status accurately
+          reflects the configuration state between HA peers.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-318186</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Selective Push operations failed after a partial
+          revert was performed for deleted objects in a Panorama device group,
+          which led to invalid object references.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-326147</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">Panorama appliances only</tt>) Fixed an issue where
+          Panorama experienced memory leaks, which occurred during repeated
+          commit operations on the configuration. With this fix, memory usage
+          remained stable during these operations.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-326705</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where high CPU utilization occurred on one of the CPU
+          cores.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-331045</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >PA-460 firewalls configured with Advanced Routing Engine</tt
+          >) Fixed an issue where Open Shortest Path First (OSPF) routes were
+          not installed in the Forwarding Information Base (FIB) after migrating
+          from a Virtual Router to a Logical Router, which occurred because the
+          OSPF routes were present in the Routing Information Base (RIB) but
+          were not marked as active. With this fix, OSPF routes are correctly
+          installed in the FIB.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-333060</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-54xx only</tt>) Fixed an issue where firewalls
+          experienced reduced performance during application identification.
+          With this fix, application identification performance is restored.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-333238</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">VM Panorama appliances only</tt>) Fixed an issue
+          where the configuration daemon experienced increasing memory
+          utilization, which would eventually impact management plane stability.
+          With this fix, the configuration daemon now maintains stable memory
+          usage.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-333865</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on PA-7500 firewalls where Dynamic Address Group (DAG)
+          mappings were missing in
+          <span class="ph menucascade"
+            ><span class="ph uicontrol">Monitor</span
+            ><span class="ph uicontrol">Logs</span
+            ><span class="ph uicontrol">Traffic</span></span
+          >
+          when a large number of IP DAG mappings were registered. With this fix,
+          DAG mappings are properly recorded in the traffic logs.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-336450</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where dynamic destination Network Address Translation
+          (NAT) policies using Fully Qualified Domain Names (FQDNs) would
+          silently fail to update on the dataplane after a DNS record change,
+          which occurred when a timing issue during system startup prevented the
+          DNS proxy from establishing communication with the dataplane. With
+          this fix, the DNS proxy establishes communication correctly, ensuring
+          FQDN NAT updates are applied as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-336834</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >PA-7080 firewalls with a PA-7000-LFC-A card, PA-5400 Series and
+            PA-3400 Series firewalls only</tt
+          >) Fixed an issue where the log forwarding queue became full and the
+          firewall dropped logs when forwarding logs to an external syslog
+          server over UDP. This occurred when log rates were very high,
+          approaching the queue depth. With this fix, log forwarding performance
+          is improved, which reduces the number of dropped logs.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-336920</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5220 firewalls only</tt>) Fixed an issue where
+          BGP-to-OSPF and OSPF-to-BGP route redistribution stopped after a
+          configuration commit under the Logical Router, which caused OSPF
+          routes to take an extended period to stabilize. With this fix, route
+          redistribution functions as expected after configuration commits.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-337126</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5260 firewalls only</tt>) Fixed an issue where
+          the firewall experienced unexpected restarts of routing and packet
+          processing services, which occurred during routing scale tests with a
+          large number of BGP routes. With this fix, the stability of these
+          services improved under high routing scale conditions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-337423</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where
+          Data Processing Cards (DPCs) in slot 4 went down after a path monitor
+          failure, which caused the high availability (HA) configuration to
+          become non-functional and trigger a failover. With this fix, DPCs
+          remain operational even after a path monitor failure.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338334</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5440 firewalls only</tt>) Fixed an issue where
+          inline Data Loss Prevention (DLP) forwarding experienced near-complete
+          disruption, which resulted from internal resource exhaustion. With
+          this fix, inline DLP forwarding operates as expected under production
+          load.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338447</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5400f firewalls only</tt>) Fixed an issue where
+          the firewall did not generate a kernel crash dump after a kernel
+          panic, which prevented diagnosing the cause of unexpected reboots.
+          With this fix, a kernel crash dump is saved when a kernel panic
+          occurs.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-339581</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Web graphical user interface (GUI) displayed
+          the same Lightweight Directory Access Protocol (LDAP) group when
+          administrators selected identically named groups from different
+          Organizational Units (OUs) for security policies, which occurred
+          because the GUI dropdown logic incorrectly handled identically named
+          LDAP groups from different OUs. With this fix, the GUI correctly
+          distinguished and applied the selected LDAP groups.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-340224</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where offloaded traffic was incorrectly routed and
+          subsequently dropped due to a mismatch between the ECMP next-hop block
+          ordering in hardware and the dataplane. With this fix, the hardware
+          ECMP next-hop mapping is correctly aligned with the dataplane
+          ordering, ensuring proper traffic forwarding.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-341332</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where selectively disabling offload for filtered
+          traffic did not function as expected, and sessions continued to be
+          offloaded. With this fix, offload is correctly disabled for filtered
+          traffic.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-341885</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">VM-Series firewalls in Microsoft Azure only</tt>)
+          Fixed an issue where enabling Quality of Service (QoS) shaping on an
+          interface severely degraded application throughput, which resulted
+          from Transmission Control Protocol (TCP) packets being delivered out
+          of order. With this fix, application traffic maintains expected
+          throughput when QoS shaping is active.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342189</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Palo Alto Networks virtual machine (VM) firewalls on Amazon Web
+            Services (AWS)</tt
+          >) Fixed an issue where log forwarding to Strata™ Logging Service
+          silently stopped after an operating system (OS) upgrade, which
+          resulted in no logs being sent and no clear indication of the issue
+          through normal monitoring paths. With this fix, log forwarding resumes
+          as expected after an OS upgrade.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
