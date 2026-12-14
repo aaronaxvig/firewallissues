@@ -1,0 +1,270 @@
+<table class="table colsep rowsep table-striped">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixes were made to address the following CVEs:
+          <ul
+            id="pan-os-11-2-10-h20-addressed-issues_ul-ffk_fyt_nfz"
+            class="ul"
+          >
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0343"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0343</a
+              >
+            </li>
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0342"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0342</a
+              >
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-282687</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where performing a selective revert of
+          configuration changes resulted in all configuration changes being
+          reverted.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-301662</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where direct application URLs for Clientless VPN did
+          not work on one device in a high availability (HA) pair because the
+          RelayState in the SAML assertion was not encoded by the firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-310627</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Inline Cloud Analyzer (ICA) did not correctly
+          apply custom URL categories configured as exceptions for traffic
+          detection. With this fix, ICA correctly applies the configured custom
+          URL category exceptions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-311822</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where system processes would unexpectedly terminate on
+          Prisma Access instances during a configuration commit operation when
+          TLS 1.3 proxy settings were configured. With this fix, system
+          processes remain stable during configuration commits.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-313443</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where firewalls acting as an accumulation proxy sent a
+          server hello with an earlier TCP timestamp value than a preceding ACK
+          packet, which prevented successful session establishment. This
+          occurred when the client hello messages were split across multiple
+          network segments.
+        </div>
+        <div class="p">
+          To use this fix, run the CLI command
+          <span class="ph codeph"
+            >debug dataplane set ssl-decrypt accumulate-client-hello ts-relay
+            yes</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-323842</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where commits intermittently failed on some Prisma
+          Access nodes with the error message
+          <span class="ph systemoutput">client pppoed phase 1 failure</span>.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-326755</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-550 firewalls only</tt>) Fixed an issue where
+          firewalls experienced unexpected reboots after a High Availability
+          (HA) failover, which led to a loss of network connectivity. The issue
+          occurred when the Open Shortest Path First (OSPF) routing process
+          encountered an issue during or after the failover, particularly when
+          processing OSPF Link State Update (LSU) packets. With this fix,
+          firewalls maintain stability and network connectivity during and after
+          HA failover operations.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-329809</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where testing an SCP server connection from the
+          Panorama web interface returned an error instead of prompting to allow
+          the host key, which prevented the successful establishment of the
+          connection. With this fix, the system now correctly prompts to allow
+          the host key.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-332859</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5250 firewalls only</tt>) Fixed an issue where
+          Cisco voice calls would drop during Barge or cBarge operations on
+          shared lines, which occurred because the firewall did not properly
+          process mid-call media shifts during these operations. With this fix,
+          Cisco multi-party voice signaling and media redirection complete
+          seamlessly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-335763</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where system disk space was rapidly consumed by a log
+          file, and attempts to clear disk space using the cleanup command would
+          not complete. This occurred when internal logging processes
+          encountered data processing errors, which led to continuous log
+          generation and prevented successful disk cleanup operations. With this
+          fix, system logging processes handle data errors gracefully, and disk
+          cleanup operations function as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338235</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >PA-5410 firewalls in high availability (HA) configuration only</tt
+          >) Fixed an issue where firewalls experienced unexpected and recurring
+          reboots, which occurred when an internal process terminated
+          unexpectedly and caused the dataplane to become unresponsive. With
+          this fix, the firewalls maintain stable operation.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338256</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where
+          Fully Qualified Domain Name (FQDN) address objects would resolve to
+          0.0.0.0, which prevented authentication traffic, such as for Active
+          Directory (AD) and GlobalProtect®, from passing. This occurred after a
+          manual restart of the DNS proxy process, which caused internal
+          sequence counters to desynchronize and prevented proper
+          reinitialization. With this fix, the DNS proxy process properly
+          reinitializes and resynchronizes after a manual restart, ensuring FQDN
+          resolution functions as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338366</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5260 firewalls only</tt>) Fixed an issue where
+          GlobalProtect® multi-factor authentication (MFA) would fail
+          intermittently when RADIUS server profiles used a Fully Qualified
+          Domain Name (FQDN). This occurred because a Domain Name System (DNS)
+          update for any FQDN tracked by the authentication daemon triggered a
+          global rebuild of all authentication server contexts, which destroyed
+          active RADIUS challenge-response sessions. With this fix,
+          authentication server contexts are rebuilt only for the specific
+          server profiles whose FQDN resolved to a new IP address, preserving
+          active challenge-response sessions.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

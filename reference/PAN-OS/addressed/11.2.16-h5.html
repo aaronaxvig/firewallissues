@@ -1,0 +1,208 @@
+<table class="table colsep rowsep table-striped">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-326755</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-550 firewalls only</tt>) Fixed an issue where
+          firewalls experienced unexpected reboots after a High Availability
+          (HA) failover, which led to a loss of network connectivity. The issue
+          occurred when the Open Shortest Path First (OSPF) routing process
+          encountered an issue during or after the failover, particularly when
+          processing OSPF Link State Update (LSU) packets. With this fix,
+          firewalls maintain stability and network connectivity during and after
+          HA failover operations.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-332859</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5250 firewalls only</tt>) Fixed an issue where
+          Cisco voice calls would drop during Barge or cBarge operations on
+          shared lines, which occurred because the firewall did not properly
+          process mid-call media shifts during these operations. With this fix,
+          Cisco multi-party voice signaling and media redirection complete
+          seamlessly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-335763</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where system disk space was rapidly consumed by a log
+          file, and attempts to clear disk space using the cleanup command would
+          not complete. This occurred when internal logging processes
+          encountered data processing errors, which led to continuous log
+          generation and prevented successful disk cleanup operations. With this
+          fix, system logging processes handle data errors gracefully, and disk
+          cleanup operations function as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-337887</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-7050 firewalls only</tt>) Fixed an issue where
+          graphical user interface (GUI) access was lost, command-line interface
+          (CLI) commands would hang, WildFire® updates failed, and External
+          Dynamic List (EDL) refreshes failed. This occurred when certain
+          diagnostic commands were executed, which would consume excessive
+          resources and impact management plane stability. With this fix, these
+          diagnostic commands execute without impacting management plane
+          operations.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338235</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >PA-5410 firewalls in high availability (HA) configuration only</tt
+          >) Fixed an issue where firewalls experienced unexpected and recurring
+          reboots, which occurred when an internal process terminated
+          unexpectedly and caused the dataplane to become unresponsive. With
+          this fix, the firewalls maintain stable operation.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338256</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where
+          Fully Qualified Domain Name (FQDN) address objects would resolve to
+          0.0.0.0, which prevented authentication traffic, such as for Active
+          Directory (AD) and GlobalProtect®, from passing. This occurred after a
+          manual restart of the DNS proxy process, which caused internal
+          sequence counters to desynchronize and prevented proper
+          reinitialization. With this fix, the DNS proxy process properly
+          reinitializes and resynchronizes after a manual restart, ensuring FQDN
+          resolution functions as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338366</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5260 firewalls only</tt>) Fixed an issue where
+          GlobalProtect® multi-factor authentication (MFA) would fail
+          intermittently when RADIUS server profiles used a Fully Qualified
+          Domain Name (FQDN). This occurred because a Domain Name System (DNS)
+          update for any FQDN tracked by the authentication daemon triggered a
+          global rebuild of all authentication server contexts, which destroyed
+          active RADIUS challenge-response sessions. With this fix,
+          authentication server contexts are rebuilt only for the specific
+          server profiles whose FQDN resolved to a new IP address, preserving
+          active challenge-response sessions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338980</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Bootstrapped VM-Series firewalls managed by Panorama</tt
+          >) Fixed an issue where bootstrapped VM-Series (virtual machine)
+          firewalls managed by Panorama™ did not apply the App &amp; Threat
+          update schedule pushed from Panorama, which occurred because an
+          existing download-only schedule in the local firewall configuration
+          took precedence. With this fix, the firewalls properly apply the
+          schedule from Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-340205</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the GlobalProtect®
+          <span class="ph codeph">rasmgr</span> daemon entered an infinite loop
+          and consumed 100% of a CPU core when a GlobalProtect client's local
+          subnet fully overlapped the gateway IP pool, which prevented new
+          GlobalProtect tunnels from establishing, caused commit operations to
+          fail, and made the management plane unresponsive. With this fix, the
+          daemon properly handled such conflicts and gracefully rejected client
+          connection requests.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342063</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a redundant array of independent disks (RAID)
+          copy operation would remain in a "copy in progress" and "busy" state
+          indefinitely, which prevented its completion. With this fix, the RAID
+          copy operation now completes successfully.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342732</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a redundant array of independent disks (RAID)
+          copy operation would remain in a "copy in progress" and "busy" state
+          indefinitely, which prevented its completion. With this fix, the RAID
+          copy operation now completes successfully.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
