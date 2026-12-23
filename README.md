@@ -79,6 +79,7 @@ Some data was collected early on when the HTMLTable -> Markdown code was kind of
 node crawler/cli.mjs plan      # show the queue; never uses the network
 node crawler/cli.mjs step      # make at most one request, then exit
 node crawler/cli.mjs review    # list pages that need a person to look
+node crawler/cli.mjs publish   # open or update a pull request with new files
 ```
 
 Run `step` from a timer; `crawler/systemd/` has example units.  Each run makes at most one request, and none within 5 minutes of the previous one, even if it
@@ -96,20 +97,40 @@ the page's HTML is requested, not its images or scripts.
   missing table, issue count down more than 20%) the file is left alone and the page is listed by `review`.
 - Pages that list no issues are remembered, and checked again only when their date changes.
 
-State and the raw pages are kept in `~/.local/state/firewallissues-crawler`.  The crawler does not commit or push.
+State and the raw pages are kept in `~/.local/state/firewallissues-crawler`.
 
-To install the example units, use a separate clone so the crawler doesn't write into a checkout you work in.  Run
-`npm ci` there, then edit `User` and `WorkingDirectory` in the service file:
+`publish` puts everything the crawler has written since the last merge into one commit on top of `main`, rebuilds the
+site and runs the tests in a temporary copy, and pushes to Gitea's `refs/for/main`, which opens a pull request.  While
+that pull request is open, later runs update it.  Its description stays as it was on the first day; the commit message
+always has the current list.  Only reference files are included.  If the tests fail the pull request says so.  If you
+close it without merging, nothing is pushed until the crawler finds something new, and then everything is offered again.
+
+### Setting it up ###
+
+Use a separate clone, on a branch named `crawler-updates`.  `publish` resets that clone to match `main`, so it refuses
+to run on any other branch or if anything besides reference files was changed.  Its `origin` must be a Gitea account
+that can read the repository, with a token that has repository write scope:
 
 ```bash
-sudo cp crawler/systemd/firewallissues-crawler.* /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now firewallissues-crawler.timer
-journalctl -u firewallissues-crawler    # one JSON line per run
+git clone https://<bot>@git.example.com/<owner>/firewallissues.git /srv/firewallissues
+cd /srv/firewallissues
+git switch -c crawler-updates
+git config user.name <bot>
+git config user.email <bot address>
+git config credential.helper "store --file <file with the token>"
+npm ci
 ```
 
-systemd never runs two copies of the service at once.  For a run by hand, prefer
-`sudo systemctl start firewallissues-crawler`.
+Then edit `User` and `WorkingDirectory` in both service files, and install the units:
+
+```bash
+sudo cp crawler/systemd/firewallissues-* /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now firewallissues-crawler.timer firewallissues-publish.timer
+journalctl -u firewallissues-crawler -u firewallissues-publish    # one JSON line per run
+```
+
+To run either by hand, prefer `sudo systemctl start <service>`, so that the two cannot overlap.
 
 ## External references ##
 

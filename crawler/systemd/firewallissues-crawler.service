@@ -8,7 +8,8 @@ Type=oneshot
 # Edit these two. Use a clone that nobody works in.
 User=firewallissues
 WorkingDirectory=/srv/firewallissues
-ExecStart=/usr/bin/node crawler/cli.mjs step
+# Skip this run if firewallissues-publish is using the clone.
+ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 0 . /usr/bin/node crawler/cli.mjs step
 # A request may take up to a minute.
 TimeoutStartSec=3min
 NoNewPrivileges=true

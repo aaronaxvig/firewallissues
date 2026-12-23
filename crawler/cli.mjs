@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadState, MIN_INTERVAL_MS, planQueue, step } from './crawler.mjs';
 import { parseSitemap, TIERS } from './panos.mjs';
+import { publish } from './publish.mjs';
 
 const USAGE = `Usage:
   node crawler/cli.mjs plan [--sitemap <file>]   Show the queue. Never uses the network.
   node crawler/cli.mjs step                      Make at most one request, then exit.
   node crawler/cli.mjs review                    List pages that need a person to look.
+  node crawler/cli.mjs publish                   Open or update a pull request with new files.
 
 Options:
   --state <dir>   Default: ~/.local/state/firewallissues-crawler`;
@@ -55,6 +57,9 @@ switch (positionals[0]) {
                 console.log(`${url}\n  ${record.reason}`);
             }
         }
+        break;
+    case 'publish':
+        console.log(JSON.stringify(publish({ repoRoot, stateDir })));
         break;
     default:
         console.error(USAGE);
