@@ -2,14 +2,13 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { buildQueue, evaluatePage, parseSitemap } from './panos.mjs';
+import { buildQueue, evaluatePage, parseSitemap, recordSampleResult } from './panos.mjs';
 
 export const SITEMAP_URL = 'https://docs.paloaltonetworks.com/sitemap.xml';
 export const MIN_INTERVAL_MS = 5 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 60 * 1000;
 const MAX_CONSECUTIVE_ERRORS = 3;
-const ADDRESSED_REFRESHES_PER_DAY = 5;
 const USER_AGENT = process.env.CRAWLER_USER_AGENT || 'release-notes-fetcher/1.0';
 
 const iso = ms => new Date(ms).toISOString();
@@ -69,14 +68,10 @@ export function readRepository(repoRoot) {
     };
 }
 
-export function planQueue({ repoRoot, state, pages = state.sitemapPages, now = Date.now(), capped = true }) {
-    const usedToday = state.refreshes?.day === iso(now).slice(0, 10) ? state.refreshes.count : 0;
-    return buildQueue({
-        pages,
-        records: state.pages,
-        addressedRefreshesLeft: capped ? Math.max(0, ADDRESSED_REFRESHES_PER_DAY - usedToday) : Infinity,
-        ...readRepository(repoRoot),
-    });
+/** Updates the samples and records in state, but does not save it. */
+export function planQueue({ repoRoot, state, pages = state.sitemapPages }) {
+    state.samples ??= {};
+    return buildQueue({ pages, records: state.pages, samples: state.samples, ...readRepository(repoRoot) });
 }
 
 function acquireLock(stateDir) {
@@ -127,8 +122,9 @@ async function runStep({ repoRoot, stateDir, fetch = globalThis.fetch, now = Dat
     }
 
     const sitemapDue = !state.sitemapFetchedAt || now - Date.parse(state.sitemapFetchedAt) >= DAY_MS;
-    const page = sitemapDue ? null : planQueue({ repoRoot, state, now })[0];
+    const page = sitemapDue ? null : planQueue({ repoRoot, state }).queue[0];
     if (!sitemapDue && !page) {
+        saveState(stateDir, state);
         return { action: 'idle' };
     }
     const url = page?.url ?? SITEMAP_URL;
@@ -191,10 +187,7 @@ async function runStep({ repoRoot, stateDir, fetch = globalThis.fetch, now = Dat
 
     state.pages[url] = { lastmod: page.lastmod, fetchedAt: iso(now), ...outcome };
     delete state.failures?.[url];
-    if (page.tier === 'addressed-changed') {
-        const day = iso(now).slice(0, 10);
-        state.refreshes = { day, count: (state.refreshes?.day === day ? state.refreshes.count : 0) + 1 };
-    }
+    recordSampleResult(state.samples, page, outcome.result);
     saveState(stateDir, state);
     return { action: 'page', url, version: page.version, type: page.type, tier: page.tier, ...outcome };
 }
@@ -209,6 +202,7 @@ function recordProblem({ state, stateDir, url, page, status, problem, retryAfter
             // Flag it and move on, so one bad page cannot block the queue.
             state.pages[url] = { lastmod: page.lastmod, fetchedAt: iso(now), result: 'review', reason: problem };
             delete state.failures[url];
+            recordSampleResult(state.samples, page, 'review');
         }
     }
     state.consecutiveErrors = (state.consecutiveErrors ?? 0) + 1;

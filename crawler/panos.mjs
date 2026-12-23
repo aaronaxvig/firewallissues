@@ -2,6 +2,7 @@
  * PAN-OS specific logic: which sitemap pages matter, what order to fetch them
  * in, and how to turn a page into a reference table. No network or disk access.
  */
+import { createHash } from 'node:crypto';
 import { JSDOM } from 'jsdom';
 import { format } from 'prettier';
 
@@ -17,6 +18,7 @@ const ISSUE_URL = new RegExp(
 );
 
 export const TIERS = ['new', 'no-reference', 'known-changed', 'addressed-changed'];
+export const SAMPLE_SIZE = 3;
 
 export function parseIssueUrl(url) {
     const match = ISSUE_URL.exec(url);
@@ -57,35 +59,100 @@ export function compareVersions(a, b) {
 
 const isAfter = (a, b) => Date.parse(a) > Date.parse(b);
 
+/** Pages that get new dates together: one kind of page for one release train. */
+const groupOf = page => `${page.type}/${page.version.split('.').slice(0, 2).join('.')}`;
+
+/**
+ * The newest release, then the pages checked longest ago, so that repeated
+ * samples work their way through the group. Ties are broken arbitrarily.
+ */
+function pickSample(pages, records) {
+    const [newest, ...others] = [...pages].sort((a, b) => compareVersions(b.version, a.version));
+    const lastFetched = page => records[page.url]?.fetchedAt ?? '';
+    const hash = page => createHash('sha1').update(page.url).digest('hex');
+    others.sort((a, b) =>
+        lastFetched(a).localeCompare(lastFetched(b)) || hash(a).localeCompare(hash(b))
+    );
+    return [newest, ...others].slice(0, SAMPLE_SIZE).map(page => page.url);
+}
+
+/**
+ * Palo Alto often gives every page for a release train a new date at once, so a
+ * new date alone says little. Test a few pages from the group: fetch the rest
+ * only if one of them really changed, otherwise accept their new dates.
+ */
+function sampleGroup(group, pages, records, samples) {
+    const latest = pages.reduce((max, page) => (isAfter(page.lastmod, max) ? page.lastmod : max), pages[0].lastmod);
+    let sample = samples[group];
+    if (sample?.changed) {
+        return pages;
+    }
+    const waiting = () => pages.filter(page => sample.urls.includes(page.url) && !(page.url in sample.results));
+    const incomplete = () => waiting().length === 0 && Object.keys(sample.results).length < sample.urls.length;
+    if (!sample || isAfter(latest, sample.latest) || incomplete()) {
+        if (pages.length <= SAMPLE_SIZE) {
+            delete samples[group];
+            return pages;
+        }
+        sample = samples[group] = { latest, urls: pickSample(pages, records), results: {}, changed: false };
+    }
+    if (waiting().length === 0) {
+        for (const page of pages) {
+            records[page.url] = { result: 'assumed-unchanged', ...records[page.url], lastmod: page.lastmod };
+        }
+        delete samples[group];
+    }
+    return samples[group] ? waiting() : [];
+}
+
+/** Call with the outcome of every fetched page. */
+export function recordSampleResult(samples, page, result) {
+    const sample = samples[groupOf(page)];
+    if (sample?.urls.includes(page.url)) {
+        sample.results[page.url] = result;
+        sample.changed ||= result !== 'unchanged';
+    }
+}
+
 /**
  * references: Map of "type/version" to the ISO date the file was last committed
  *             ('' when unknown, which counts as up to date).
  * published:  Set of "type/version" that already have Markdown on the website.
- * records:    what the crawler remembers about each URL.
+ * records:    what the crawler remembers about each URL. Updated in place.
+ * samples:    groups being tested for real changes. Updated in place.
+ *
+ * Returns { queue, held }, where held counts pages waiting on a sample.
  */
-export function buildQueue({ pages, references, published, records = {}, addressedRefreshesLeft = Infinity }) {
+export function buildQueue({ pages, references, published, records = {}, samples = {} }) {
     const queue = [];
+    const changed = new Map();
     for (const page of pages) {
         const key = `${page.type}/${page.version}`;
         const record = records[page.url];
-        let tier;
-        if (record?.lastmod !== undefined) {
-            // Already dealt with (including "no table"): wait for a new date.
-            if (!isAfter(page.lastmod, record.lastmod)) {
-                continue;
+        // Already dealt with, or else compare with when the file was committed.
+        const checked = record?.lastmod ?? references.get(key);
+        if (checked === undefined) {
+            queue.push({ ...page, tier: published.has(key) ? 'no-reference' : 'new' });
+        } else if (isAfter(page.lastmod, checked)) {
+            if (record?.result === 'no-table') {
+                queue.push({ ...page, tier: 'no-reference' });
+            } else {
+                const group = groupOf(page);
+                changed.set(group, [...(changed.get(group) ?? []), { ...page, tier: `${page.type}-changed` }]);
             }
-            tier = page.type === 'known' ? 'known-changed' : 'addressed-changed';
-            if (record.result === 'no-table') {
-                tier = 'no-reference';
-            }
-        } else if (!references.has(key)) {
-            tier = published.has(key) ? 'no-reference' : 'new';
-        } else if (isAfter(page.lastmod, references.get(key))) {
-            tier = page.type === 'known' ? 'known-changed' : 'addressed-changed';
-        } else {
-            continue;
         }
-        queue.push({ ...page, tier });
+    }
+
+    for (const group of Object.keys(samples)) {
+        if (!changed.has(group)) {
+            delete samples[group];
+        }
+    }
+    let held = 0;
+    for (const [group, groupPages] of changed) {
+        const selected = sampleGroup(group, groupPages, records, samples);
+        queue.push(...selected);
+        held += samples[group] ? groupPages.length - selected.length : 0;
     }
 
     queue.sort((a, b) =>
@@ -94,9 +161,7 @@ export function buildQueue({ pages, references, published, records = {}, address
         compareVersions(b.version, a.version) ||
         a.type.localeCompare(b.type)
     );
-
-    let refreshes = 0;
-    return queue.filter(page => page.tier !== 'addressed-changed' || ++refreshes <= addressedRefreshesLeft);
+    return { queue, held };
 }
 
 export function parseIssues(html, type) {

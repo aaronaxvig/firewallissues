@@ -33,14 +33,14 @@ switch (positionals[0]) {
             process.exitCode = 1;
             break;
         }
-        const queue = planQueue({ repoRoot, state, pages, capped: false });
+        const { queue, held } = planQueue({ repoRoot, state, pages });
         for (const page of queue) {
             console.log([page.tier, page.version, page.type, page.lastmod.slice(0, 10), page.url].join('\t'));
         }
         const counts = TIERS.map(tier => `${tier} ${queue.filter(page => page.tier === tier).length}`);
         const hours = (queue.length * MIN_INTERVAL_MS / 3600000).toFixed(1);
         console.error(`\n${pages.length} PAN-OS issue pages in sitemap, ${queue.length} queued (${counts.join(', ')})`);
-        console.error(`At least ${hours} hours of fetching; addressed-changed is also capped per day.`);
+        console.error(`At least ${hours} hours of fetching. ${held} more pages have new dates and wait on a sample.`);
         break;
     }
     case 'step': {

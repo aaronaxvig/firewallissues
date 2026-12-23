@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadState, MIN_INTERVAL_MS, SITEMAP_URL, step } from '../crawler/crawler.mjs';
-import { buildQueue, evaluatePage, parseIssueUrl, parseSitemap } from '../crawler/panos.mjs';
+import { buildQueue, evaluatePage, parseIssueUrl, parseSitemap, recordSampleResult } from '../crawler/panos.mjs';
 
 const BASE = 'https://docs.paloaltonetworks.com';
 const NOW = Date.parse('2026-12-23T12:00:00Z');
@@ -35,7 +35,7 @@ test('issue URLs map to versions and unrelated pages are ignored', () => {
     assert.equal(parseIssueUrl(urlFor('12.1.1').replace(BASE, 'https://example.com')), null);
 });
 
-test('queue is ordered by tier, date, then version, and caps addressed refreshes', () => {
+test('queue is ordered by tier, date, then version', () => {
     const pages = parseSitemap(sitemap([
         [urlFor('12.1.1'), '2026-12-20'], [urlFor('12.1.2'), '2026-12-20'],
         [urlFor('12.1.3', 'known'), '2026-12-20'], [urlFor('12.1.4'), '2026-12-22'],
@@ -43,17 +43,17 @@ test('queue is ordered by tier, date, then version, and caps addressed refreshes
         [urlFor('12.1.5'), '2026-12-01'], [urlFor('12.1.6'), '2026-12-20'],
     ]));
     const old = '2026-12-10T00:00:00Z';
-    const queue = buildQueue({
+    const { queue } = buildQueue({
         pages,
         references: new Map([
             ['addressed/12.1.1', old], ['addressed/12.1.2', old], ['known/12.1.3', old],
             ['addressed/12.1.5', old], ['addressed/12.1.6', ''],
         ]),
         published: new Set(['addressed/12.1.4']),
-        addressedRefreshesLeft: 1,
     });
     assert.deepEqual(queue.map(page => `${page.tier} ${page.version}`), [
         'new 12.1.10', 'new 12.1.9', 'no-reference 12.1.4', 'known-changed 12.1.3', 'addressed-changed 12.1.2',
+        'addressed-changed 12.1.1',
     ]);
 });
 
@@ -63,10 +63,77 @@ test('pages already handled are requeued only when their date changes', () => {
         pages: parseSitemap(sitemap([[url, date]])),
         references: new Map(), published: new Set(),
         records: { [url]: { lastmod: '2026-12-20', result } },
-    });
+    }).queue;
     assert.equal(queue('2026-12-20', 'no-table').length, 0);
     assert.equal(queue('2026-12-20', 'review').length, 0);
     assert.equal(queue('2026-12-21', 'no-table')[0].tier, 'no-reference');
+});
+
+function republishedBook() {
+    const versions = Array.from({ length: 10 }, (_, i) => `12.1.${i + 1}`);
+    const references = new Map(versions.map(version => [`addressed/${version}`, '2026-12-01T00:00:00Z']));
+    const [records, samples] = [{}, {}];
+    const plan = date => buildQueue({
+        pages: parseSitemap(sitemap(versions.map(version => [urlFor(version), date]))),
+        references, published: new Set(), records, samples,
+    });
+    const finish = (page, result) => {
+        records[page.url] = { lastmod: page.lastmod, fetchedAt: `${page.lastmod}T01:00:00Z`, result };
+        recordSampleResult(samples, page, result);
+    };
+    return { plan, finish, records };
+}
+
+test('an unchanged sample skips the rest of a republished book, and samples rotate', () => {
+    const book = republishedBook();
+    const seen = new Set();
+    for (const date of ['2026-12-10', '2026-12-15', '2026-12-20', '2026-12-25', '2026-12-30']) {
+        const { queue, held } = book.plan(date);
+        assert.equal(queue.length, 3);
+        assert.equal(held, 7);
+        assert.ok(queue.some(page => page.version === '12.1.10'), 'always includes the newest release');
+        queue.forEach((page, i) => {
+            assert.equal(book.plan(date).queue.length, 3 - i);
+            book.finish(page, 'unchanged');
+            seen.add(page.version);
+        });
+        assert.deepEqual(book.plan(date), { queue: [], held: 0 });
+    }
+    assert.equal(seen.size, 10, 'five samples of the newest plus two others cover all ten pages');
+});
+
+test('one changed page in the sample queues the whole book', () => {
+    const book = republishedBook();
+    const [first, second] = book.plan('2026-12-10').queue;
+    book.finish(first, 'unchanged');
+    book.finish(second, 'written');
+    assert.equal(book.plan('2026-12-10').queue.length, 8);
+    // Another republish must not let a clean sample skip pages still owed.
+    assert.equal(book.plan('2026-12-15').queue.length, 10);
+});
+
+test('a republish during sampling starts a new sample', () => {
+    const book = republishedBook();
+    book.finish(book.plan('2026-12-10').queue[0], 'unchanged');
+    const { queue, held } = book.plan('2026-12-15');
+    assert.equal(queue.length, 3);
+    assert.equal(held, 7);
+});
+
+test('known and addressed pages, and small groups, are judged separately', () => {
+    const versions = ['12.1.1', '12.1.2', '12.1.3', '12.1.4', '12.1.5'];
+    const { queue, held } = buildQueue({
+        pages: parseSitemap(sitemap([
+            ...versions.map(version => [urlFor(version), '2026-12-20']),
+            ...versions.slice(0, 2).map(version => [urlFor(version, 'known'), '2026-12-20']),
+        ])),
+        references: new Map(versions.flatMap(version =>
+            ['known', 'addressed'].map(type => [`${type}/${version}`, '2026-12-01T00:00:00Z']))),
+        published: new Set(),
+    });
+    assert.equal(queue.filter(page => page.type === 'known').length, 2);
+    assert.equal(queue.filter(page => page.type === 'addressed').length, 3);
+    assert.equal(held, 2);
 });
 
 test('page evaluation writes good tables and flags suspicious ones', async () => {

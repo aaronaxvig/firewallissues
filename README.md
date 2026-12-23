@@ -86,7 +86,11 @@ is started more often.  Once a day that request is for the sitemap, which is how
 the page's HTML is requested, not its images or scripts.
 
 - Order: releases missing from the site, releases with no reference file, changed known-issue pages, then changed
-  addressed-issue pages (at most 5 a day, because the site often updates the dates of a whole book at once).
+  addressed-issue pages.
+- Palo Alto often gives every page for a PAN-OS version (such as 11.1) a new date at once, even if few or none of them
+  really changed.  When more than 3 pages of one kind have new dates, only 3 are fetched: the newest release and the two
+  checked longest ago.  If their issues are unchanged the rest are skipped until their dates change again; otherwise
+  they are all fetched.  A small correction on a page outside the sample can be missed.
 - A 403 or 429 response, or three errors in a row, stops all requests for at least 24 hours.
 - A reference file is written only when its issues changed.  If a page looks wrong (different version in the heading,
   missing table, issue count down more than 20%) the file is left alone and the page is listed by `review`.
