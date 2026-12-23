@@ -1,0 +1,16 @@
+[Unit]
+Description=Fetch at most one PAN-OS release notes page
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Edit these two. Use a clone that nobody works in.
+User=firewallissues
+WorkingDirectory=/srv/firewallissues
+ExecStart=/usr/bin/node crawler/cli.mjs step
+# A request may take up to a minute.
+TimeoutStartSec=3min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full

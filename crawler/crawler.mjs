@@ -1,6 +1,6 @@
 /** Disk state, rate limiting, and the single-request "step". */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { buildQueue, evaluatePage, parseSitemap, recordSampleResult } from './panos.mjs';
 
@@ -74,45 +74,11 @@ export function planQueue({ repoRoot, state, pages = state.sitemapPages }) {
     return buildQueue({ pages, records: state.pages, samples: state.samples, ...readRepository(repoRoot) });
 }
 
-function acquireLock(stateDir) {
-    mkdirSync(stateDir, { recursive: true });
-    const path = join(stateDir, 'lock');
-    const create = () => writeFileSync(path, String(process.pid), { flag: 'wx' });
-    try {
-        create();
-    } catch (error) {
-        if (error.code !== 'EEXIST') {
-            throw error;
-        }
-        const pid = Number(readFileSync(path, 'utf8'));
-        try {
-            process.kill(pid, 0);
-            return null;
-        } catch (killError) {
-            if (killError.code === 'EPERM') {
-                return null;
-            }
-        }
-        rmSync(path);
-        create();
-    }
-    return () => rmSync(path, { force: true });
-}
-
-/** Makes at most one HTTP request, and none within MIN_INTERVAL_MS of the last. */
-export async function step(options) {
-    const release = acquireLock(options.stateDir);
-    if (!release) {
-        return { action: 'busy' };
-    }
-    try {
-        return await runStep(options);
-    } finally {
-        release();
-    }
-}
-
-async function runStep({ repoRoot, stateDir, fetch = globalThis.fetch, now = Date.now() }) {
+/**
+ * Makes at most one HTTP request, and none within MIN_INTERVAL_MS of the last.
+ * Preventing overlapping runs is left to systemd.
+ */
+export async function step({ repoRoot, stateDir, fetch = globalThis.fetch, now = Date.now() }) {
     const state = loadState(stateDir);
     if (state.pausedUntil && now < Date.parse(state.pausedUntil)) {
         return { action: 'paused', until: state.pausedUntil, reason: state.pauseReason };
@@ -129,7 +95,7 @@ async function runStep({ repoRoot, stateDir, fetch = globalThis.fetch, now = Dat
     }
     const url = page?.url ?? SITEMAP_URL;
 
-    // Saved before the request so a crash cannot cause a rapid retry.
+    // Saved before the request so a crash or a second run cannot cause a rapid retry.
     state.lastRequestAt = iso(now);
     saveState(stateDir, state);
 

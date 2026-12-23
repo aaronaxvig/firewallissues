@@ -81,7 +81,7 @@ node crawler/cli.mjs step      # make at most one request, then exit
 node crawler/cli.mjs review    # list pages that need a person to look
 ```
 
-Run `step` from a timer.  Each run makes at most one request, and none within 5 minutes of the previous one, even if it
+Run `step` from a timer; `crawler/systemd/` has example units.  Each run makes at most one request, and none within 5 minutes of the previous one, even if it
 is started more often.  Once a day that request is for the sitemap, which is how new and changed pages are found.  Only
 the page's HTML is requested, not its images or scripts.
 
@@ -97,6 +97,19 @@ the page's HTML is requested, not its images or scripts.
 - Pages that list no issues are remembered, and checked again only when their date changes.
 
 State and the raw pages are kept in `~/.local/state/firewallissues-crawler`.  The crawler does not commit or push.
+
+To install the example units, use a separate clone so the crawler doesn't write into a checkout you work in.  Run
+`npm ci` there, then edit `User` and `WorkingDirectory` in the service file:
+
+```bash
+sudo cp crawler/systemd/firewallissues-crawler.* /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now firewallissues-crawler.timer
+journalctl -u firewallissues-crawler    # one JSON line per run
+```
+
+systemd never runs two copies of the service at once.  For a run by hand, prefer
+`sudo systemctl start firewallissues-crawler`.
 
 ## External references ##
 

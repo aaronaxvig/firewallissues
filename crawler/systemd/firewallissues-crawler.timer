@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the PAN-OS release notes crawler every 5 minutes
+
+[Timer]
+OnBootSec=2min
+# Counted from the end of the last run, so it always satisfies the crawler's
+# own 5-minute minimum. Shortening it does not make the crawler any faster.
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target
