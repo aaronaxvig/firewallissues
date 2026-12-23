@@ -23,8 +23,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Links people have shared store positions in the product tree manifest. Publishing additions that are not committed
+      # would let the next deployment put them in a different order, and change what those links open.
       - name: Generate website data
-        run: npm run update:generated
+        run: |
+          manifest=web/data/product-tree-manifest.json
+          cp "$manifest" /tmp/committed-manifest.json
+          npm run update:generated
+          if ! cmp "$manifest" /tmp/committed-manifest.json; then
+            echo "New releases are missing from $manifest. Run 'npm run update:generated' and commit that file."
+            exit 1
+          fi
 
       - name: Test the site
         run: npm test

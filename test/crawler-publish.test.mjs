@@ -8,6 +8,7 @@ import { BRANCH, publish } from '../crawler/publish.mjs';
 
 const table = (...ids) => `<table><tr><th>Issue ID</th><th>Description</th></tr>${ids.map(id =>
     `<tr><td>PAN-10000${id}</td><td>Fixed ${id}.</td></tr>`).join('')}</table>\n`;
+const MANIFEST = 'web/data/product-tree-manifest.json';
 const file = (version, type = 'addressed') => `reference/PAN-OS/${type}/${version}.html`;
 
 function sandbox(t) {
@@ -41,6 +42,7 @@ function sandbox(t) {
     write(person, 'package-lock.json', '{}\n');
     write(person, '.gitignore', 'node_modules/\n');
     write(person, file('12.1.1'), table(1, 2));
+    write(person, MANIFEST, 'start\n');
     git(person, 'add', '--all');
     git(person, 'commit', '--quiet', '-m', 'start');
     git(person, 'push', '--quiet', 'origin', 'main');
@@ -50,12 +52,12 @@ function sandbox(t) {
     mkdirSync(join(clone, 'node_modules'));
 
     const box = {
-        clone, commitToMain, installs: 0, checks: 0, problem: null,
+        clone, commitToMain, installs: 0, problem: null, manifest: 'start\n',
         git: (...args) => git(clone, ...args),
         crawl: (path, content) => write(clone, path, content),
         run: () => publish({
             repoRoot: clone, stateDir: join(root, 'state'),
-            check: () => { box.checks++; return box.problem; }, install: () => { box.installs++; },
+            check: () => ({ problem: box.problem, manifest: box.manifest }), install: () => { box.installs++; },
         }),
         // A plain remote keeps the pushed ref, where Gitea turns it into a pull request.
         takePullRequest: () => {
@@ -88,7 +90,6 @@ test('new files become one commit on main, and later files update it', t => {
     assert.equal(box.git('status', '--porcelain'), '');
 
     assert.equal(box.run().action, 'already-pushed');
-    assert.equal(box.checks, 1);
 
     box.crawl(file('12.1.3', 'known'), table(5));
     box.commitToMain({ 'package-lock.json': '{"new": 1}\n' });
@@ -112,6 +113,28 @@ test('after a merge only newer work is published', t => {
     request.merge();
     assert.equal(box.run().action, 'nothing');
     assert.equal(box.git('rev-parse', 'HEAD'), box.git('rev-parse', 'origin/main'));
+});
+
+test('the list behind shared links is published with the files', t => {
+    const box = sandbox(t);
+    box.crawl(file('12.1.2'), table(3));
+    box.manifest = 'start\n12.1.2\n';
+    box.run();
+    assert.deepEqual(box.takePullRequest().names, [file('12.1.2'), MANIFEST]);
+    assert.equal(box.git('show', `HEAD:${MANIFEST}`), 'start\n12.1.2');
+    assert.equal(box.run().action, 'already-pushed');
+
+    // Somebody else adds a release first, so the crawler's has to move after it.
+    box.commitToMain({ [MANIFEST]: 'start\nother\n' });
+    box.manifest = 'start\nother\n12.1.2\n';
+    assert.equal(box.run().action, 'pushed');
+    assert.deepEqual(box.takePullRequest().names, [file('12.1.2'), MANIFEST]);
+
+    box.manifest = null;
+    box.problem = 'rebuild failed';
+    box.crawl(file('12.1.3'), table(4));
+    assert.equal(box.run().checks, 'failed');
+    assert.equal(box.git('show', `HEAD:${MANIFEST}`), 'start\nother');
 });
 
 test('an edit made on main wins over the crawler', t => {

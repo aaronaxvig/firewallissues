@@ -1,6 +1,6 @@
 /** Collects the reference files the crawler has written into one pull request. */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadState } from './crawler.mjs';
@@ -10,6 +10,8 @@ export const BRANCH = 'crawler-updates';
 const TOPIC = 'panos-reference-updates';
 const TITLE = 'Update PAN-OS reference files';
 const REFERENCE_FILE = /^reference\/PAN-OS\/(addressed|known)\/([^/]+)\.html$/;
+// Shared links store positions in this list, so additions must be committed in the order they are first published.
+const MANIFEST = 'web/data/product-tree-manifest.json';
 // The commit behind the last successful push.
 const PUSHED_REF = 'refs/crawler/pushed';
 const COMMAND_TIMEOUT_MS = 10 * 60 * 1000;
@@ -22,20 +24,26 @@ function run(command, args, options = {}) {
     });
 }
 
-/** Rebuilds the site data and runs the tests in a throwaway worktree. */
+/**
+ * Rebuilds the site data and runs the tests in a throwaway worktree.
+ * Returns what went wrong, if anything, and the rebuilt manifest, unless rebuilding failed.
+ */
 export function runChecks({ repoRoot, commit }) {
     const directory = mkdtempSync(join(tmpdir(), 'firewallissues-check-'));
     const worktree = join(directory, 'site');
+    let manifest = null;
     try {
         run('git', ['worktree', 'add', '--detach', worktree, commit], { cwd: repoRoot });
         symlinkSync(join(repoRoot, 'node_modules'), join(worktree, 'node_modules'));
         run('npm', ['run', 'update:generated'], { cwd: worktree });
+        manifest = readFileSync(join(worktree, MANIFEST), 'utf8');
         run('npm', ['test'], { cwd: worktree });
-        return null;
+        return { problem: null, manifest };
     } catch (error) {
         const output = `${error.stdout ?? ''}\n${error.stderr ?? ''}`;
         const failed = output.split('\n').filter(line => /^\s*not ok/.test(line));
-        return (failed.length ? failed : [error.message.split('\n')[0]]).slice(0, 10).join('\n');
+        const problem = (failed.length ? failed : [error.message.split('\n')[0]]).slice(0, 10).join('\n');
+        return { problem, manifest };
     } finally {
         rmSync(directory, { recursive: true, force: true });
         run('git', ['worktree', 'prune'], { cwd: repoRoot });
@@ -99,20 +107,21 @@ export function publish({ repoRoot, stateDir, check = runChecks, install = insta
     files.sort((a, b) => compareVersions(b.version, a.version) || a.type.localeCompare(b.type));
 
     // Build the new commit without touching the checkout, then switch in one go.
-    const directory = mkdtempSync(join(tmpdir(), 'firewallissues-index-'));
-    let tree;
-    try {
-        const env = { ...process.env, GIT_INDEX_FILE: join(directory, 'index') };
-        git(['read-tree', main], { env });
-        git(['update-index', '--add', '--index-info'], {
-            env, input: files.map(file => `100644 ${file.ours}\t${file.path}\n`).join(''),
-        });
-        tree = git(['write-tree'], { env }).trim();
-    } finally {
-        rmSync(directory, { recursive: true, force: true });
-    }
-    const commitWith = message => git(['commit-tree', tree, '-p', main], { input: message }).trim();
-    const provisional = files.length ? commitWith(`${TITLE}\n`) : main;
+    const commitWith = (message, entries) => {
+        const directory = mkdtempSync(join(tmpdir(), 'firewallissues-index-'));
+        try {
+            const env = { ...process.env, GIT_INDEX_FILE: join(directory, 'index') };
+            git(['read-tree', main], { env });
+            git(['update-index', '--add', '--index-info'], {
+                env, input: entries.map(entry => `100644 ${entry.ours}\t${entry.path}\n`).join(''),
+            });
+            const tree = git(['write-tree'], { env }).trim();
+            return git(['commit-tree', tree, '-p', main], { input: message }).trim();
+        } finally {
+            rmSync(directory, { recursive: true, force: true });
+        }
+    };
+    const provisional = files.length ? commitWith(`${TITLE}\n`, files) : main;
     git(['reset', '--quiet', '--hard', provisional]);
     if (!existsSync(join(repoRoot, 'node_modules')) ||
         blob(before, 'package-lock.json') !== blob(provisional, 'package-lock.json')) {
@@ -123,13 +132,19 @@ export function publish({ repoRoot, stateDir, check = runChecks, install = insta
     if (files.length === 0) {
         return { action: 'nothing', ...summary };
     }
-    if (pushed && files.every(file => blob(pushed, file.path) === file.ours)) {
+
+    const { problem, manifest } = check({ repoRoot, commit: provisional });
+    const entries = [...files];
+    if (manifest !== null) {
+        entries.push({ path: MANIFEST, ours: git(['hash-object', '-w', '--stdin'], { input: manifest }).trim() });
+    }
+    // The manifest can differ even if the files don't, when main has gained releases of its own.
+    if (pushed && entries.every(entry => blob(pushed, entry.path) === entry.ours)) {
         return { action: 'already-pushed', ...summary };
     }
 
-    const problem = check({ repoRoot, commit: provisional });
     const body = describe({ files, problem, superseded, state: loadState(stateDir) });
-    const commit = commitWith(`${TITLE}\n\n${body}`);
+    const commit = commitWith(`${TITLE}\n\n${body}`, entries);
     git(['reset', '--quiet', '--hard', commit]);
     // Gitea uses the title and description only when this creates a pull
     // request. For updates, the commit message carries the current summary.
