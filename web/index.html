@@ -46,6 +46,22 @@
             <div id="product-tree"></div>
         </aside>
         <section id="issues" class="content">
+            <div id="load-progress" class="load-progress" hidden>
+                <div class="load-progress-stage" data-stage="download">
+                    <span id="load-progress-download">Downloading</span>
+                    <span class="load-progress-text"></span>
+                    <div class="load-progress-track" role="progressbar" aria-labelledby="load-progress-download" aria-valuemin="0" aria-valuemax="100">
+                        <div class="load-progress-fill"></div>
+                    </div>
+                </div>
+                <div class="load-progress-stage" data-stage="process">
+                    <span id="load-progress-process">Processing</span>
+                    <span class="load-progress-text"></span>
+                    <div class="load-progress-track" role="progressbar" aria-labelledby="load-progress-process" aria-valuemin="0" aria-valuemax="100">
+                        <div class="load-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
             <section id="addressed-section">
                 <h2>Addressed Issues <span id="addressed-count" class="issue-count">(0)</span></h2>
                 <div id="addressed-issues"></div>

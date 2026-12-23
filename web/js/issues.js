@@ -5,6 +5,7 @@ import {
     normalizeWhitespace,
     parseIssueLine as parseIssueLineValue
 } from './issue-id.js';
+import { createStage, runInSlices, showProgress } from './load-progress.js';
 import { marked, Renderer } from '../vendor/marked.esm.js';
 
 const summaryMarkdownRenderer = new Renderer();
@@ -39,77 +40,104 @@ function loadSocialRefs() {
         });
 }
 
-export function loadIssuesForCheckedPaths({
+const SECTIONS = {
+    addressed: { elementId: 'addressed-issues', versionKey: 'addressedIn', versionHeading: 'Addressed in' },
+    known: { elementId: 'known-issues', versionKey: 'knownIn', versionHeading: 'Known in' }
+};
+
+// Building a row costs about as much as this many characters of summary, on top of its own summary.
+const ROW_BASE_WEIGHT = 200;
+
+// Time the browser needs to draw the finished tables, as a share of the time spent building them.
+const DRAW_SHARE = 0.35;
+
+let currentLoad = null;
+
+/** Loads and shows the selected files. A newer call replaces one that is still running. */
+export async function loadIssuesForCheckedPaths({
     issueTypeFilters,
     checkedFileRefs,
     applyIssueSearchFilter
 }) {
-    const addressedFiles = checkedFileRefs && typeof checkedFileRefs === 'object' && Array.isArray(checkedFileRefs.addressedFiles)
-        ? checkedFileRefs.addressedFiles
-        : [];
-    const knownFiles = checkedFileRefs && typeof checkedFileRefs === 'object' && Array.isArray(checkedFileRefs.knownFiles)
-        ? checkedFileRefs.knownFiles
-        : [];
+    currentLoad?.progress.finish();
+    clearIssues();
+    applyIssueSearchFilter();
 
-    if (addressedFiles.length === 0 && knownFiles.length === 0) {
-        clearIssues();
-        applyIssueSearchFilter();
+    const filesByType = {
+        addressed: checkedFileRefs?.addressedFiles ?? [],
+        known: checkedFileRefs?.knownFiles ?? []
+    };
+    const fileCount = filesByType.addressed.length + filesByType.known.length;
+    if (fileCount === 0) {
+        currentLoad = null;
         return;
     }
 
-    if (issueTypeFilters.addressed) {
-        loadIssuesFromFiles(addressedFiles, 'addressed', 'addressed-issues', applyIssueSearchFilter);
-    } else {
-        document.getElementById('addressed-issues').innerHTML = '';
-    }
+    const types = Object.keys(SECTIONS).filter(type => issueTypeFilters[type]);
+    const stages = { download: createStage('files'), process: createStage('issues') };
+    const load = { progress: showProgress(document.getElementById('load-progress'), stages) };
+    const isCancelled = () => currentLoad !== load;
+    currentLoad = load;
 
-    if (issueTypeFilters.known) {
-        loadIssuesFromFiles(knownFiles, 'known', 'known-issues', applyIssueSearchFilter);
-    } else {
-        document.getElementById('known-issues').innerHTML = '';
+    try {
+        stages.download.start(types.reduce((sum, type) => sum + filesByType[type].length, 0));
+        const issuesByType = await Promise.all(types.map(type =>
+            loadIssuesFromFiles(filesByType[type], type, () => stages.download.advance())
+        ));
+        await socialRefsReady;
+        if (isCancelled()) {
+            return;
+        }
+
+        const sections = types.map((type, index) => ({
+            ...SECTIONS[type],
+            issues: dedupeIssues(issuesByType[index], SECTIONS[type].versionKey)
+        }));
+        const allIssues = sections.flatMap(section => section.issues);
+        const buildWeight = allIssues.reduce((sum, issue) => sum + getRowWeight(issue), 0);
+        stages.process.start(allIssues.length, buildWeight * (1 + DRAW_SHARE));
+
+        // The rows stay out of the page until all are built. With thousands of them in it, every frame is slow.
+        const buildStart = performance.now();
+        for (const section of sections) {
+            section.rows = document.createElement('tbody');
+            const completed = await runInSlices(section.issues, issue => {
+                section.rows.appendChild(createIssueRow(issue, section));
+                stages.process.advance(getRowWeight(issue));
+            }, { isCancelled });
+            if (!completed) {
+                return;
+            }
+        }
+
+        await load.progress.glideToEnd('process', (performance.now() - buildStart) * DRAW_SHARE);
+        if (isCancelled()) {
+            return;
+        }
+        sections.forEach(showSection);
+        applyIssueSearchFilter();
+    } finally {
+        if (!isCancelled()) {
+            load.progress.finish();
+            currentLoad = null;
+        }
     }
 }
 
-function loadIssuesFromFiles(fileRefs, issueType, elementId, applyIssueSearchFilter) {
-    const issuesContainer = document.getElementById(elementId);
-    issuesContainer.innerHTML = '';
-
-    if (!fileRefs || fileRefs.length === 0) {
-        renderNone(issuesContainer);
-        applyIssueSearchFilter();
-        return;
-    }
-
-    const allIssues = [];
-    let loadedCount = 0;
-
-    fileRefs.forEach(fileRef => {
-        fetchIssueFile(fileRef.productKey, fileRef.fileName, issueType)
-            .then(data => {
-                const sourceVersion = getSourceVersionFromFileName(fileRef.fileName);
-                normalizeIssuesFromPayload(data).forEach(issue => {
-                    allIssues.push({
-                        id: issue.id || '',
-                        summary: issue.summary || '',
-                        resolved: issue.resolved || '',
-                        caveat: issue.caveat || '',
-                        sourceVersion
-                    });
-                });
-            })
-            .catch(error => {
-                console.error(`Error loading ${fileRef.fileName}:`, error);
-            })
-            .finally(() => {
-                loadedCount++;
-                if (loadedCount === fileRefs.length) {
-                    socialRefsReady.finally(() => {
-                        displayIssues(allIssues, issueType, elementId);
-                        applyIssueSearchFilter();
-                    });
-                }
-            });
-    });
+async function loadIssuesFromFiles(fileRefs, issueType, onFileDone) {
+    const issuesByFile = await Promise.all(fileRefs.map(async ({ productKey, fileName }) => {
+        try {
+            const data = await fetchIssueFile(productKey, fileName, issueType);
+            const sourceVersion = getSourceVersionFromFileName(fileName);
+            return normalizeIssuesFromPayload(data).map(issue => ({ ...issue, sourceVersion }));
+        } catch (error) {
+            console.error(`Error loading ${fileName}:`, error);
+            return [];
+        } finally {
+            onFileDone();
+        }
+    }));
+    return issuesByFile.flat();
 }
 
 function fetchIssueFile(productKey, fileName, issueType) {
@@ -285,121 +313,48 @@ function normalizeIssuesFromPayload(data) {
     return [];
 }
 
-function displayIssues(issues, issueType, elementId) {
-    const issuesContainer = document.getElementById(elementId);
-    issuesContainer.innerHTML = '';
-
-    if (issues.length === 0) {
-        renderNone(issuesContainer);
-        return;
-    }
-
-    if (issueType === 'addressed') {
-        renderAddressedTable(issues, issuesContainer);
-        return;
-    }
-
-    renderKnownList(issues, issuesContainer);
+function getRowWeight(issue) {
+    return ROW_BASE_WEIGHT + issue.summary.length;
 }
 
-function renderAddressedTable(issues, container) {
-    const deduped = dedupeAddressedIssues(issues);
-    if (deduped.length === 0) {
+function showSection({ elementId, versionHeading, rows }) {
+    const container = document.getElementById(elementId);
+    if (rows.children.length === 0) {
         renderNone(container);
         return;
     }
 
     const table = document.createElement('table');
     table.className = 'issues-table issue-list-table';
-
-    const thead = document.createElement('thead');
-    const headerRow = document.createElement('tr');
-    ['Issue ID', 'Addressed in', 'Summary'].forEach((heading, idx) => {
+    const headerRow = table.createTHead().insertRow();
+    [['Issue ID', 'issue-id-col'], [versionHeading, 'issue-version-col'], ['Summary', '']].forEach(([heading, className]) => {
         const th = document.createElement('th');
         th.textContent = heading;
-        if (idx === 0) {
-            th.className = 'issue-id-col';
-        }
-        if (idx === 1) {
-            th.className = 'issue-version-col';
-        }
+        th.className = className;
         headerRow.appendChild(th);
     });
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-
-    const tbody = document.createElement('tbody');
-    deduped.forEach(issue => {
-        const row = document.createElement('tr');
-        row.className = 'issue-search-item';
-
-        const idCell = document.createElement('td');
-        idCell.className = 'issue-id-col';
-        idCell.textContent = issue.id;
-
-        const addressedInCell = document.createElement('td');
-        addressedInCell.className = 'issue-version-col';
-        addressedInCell.textContent = issue.addressedIn.join(', ');
-
-        const summaryCell = document.createElement('td');
-        renderSummaryCell(summaryCell, issue);
-
-        row.appendChild(idCell);
-        row.appendChild(addressedInCell);
-        row.appendChild(summaryCell);
-        tbody.appendChild(row);
-    });
-    table.appendChild(tbody);
-    addTableCellLabels(table);
+    table.appendChild(rows);
     container.appendChild(table);
 }
 
-function renderKnownList(issues, container) {
-    const deduped = dedupeIssues(issues, 'knownIn');
-    if (deduped.length === 0) {
-        renderNone(container);
-        return;
-    }
+function createIssueRow(issue, { versionKey, versionHeading }) {
+    const row = document.createElement('tr');
+    row.className = 'issue-search-item';
 
-    const table = document.createElement('table');
-    table.className = 'issues-table issue-list-table';
+    const idCell = row.insertCell();
+    idCell.className = 'issue-id-col';
+    idCell.dataset.label = 'Issue ID';
+    idCell.textContent = issue.id;
 
-    const thead = document.createElement('thead');
-    const headerRow = document.createElement('tr');
-    ['Issue ID', 'Known in', 'Summary'].forEach((heading, idx) => {
-        const th = document.createElement('th');
-        th.textContent = heading;
-        if (idx === 0) th.className = 'issue-id-col';
-        if (idx === 1) th.className = 'issue-version-col';
-        headerRow.appendChild(th);
-    });
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
+    const versionCell = row.insertCell();
+    versionCell.className = 'issue-version-col';
+    versionCell.dataset.label = versionHeading;
+    versionCell.textContent = issue[versionKey].join(', ');
 
-    const tbody = document.createElement('tbody');
-    deduped.forEach(issue => {
-        const row = document.createElement('tr');
-        row.className = 'issue-search-item';
-
-        const idCell = document.createElement('td');
-        idCell.className = 'issue-id-col';
-        idCell.textContent = issue.id;
-
-        const knownInCell = document.createElement('td');
-        knownInCell.className = 'issue-version-col';
-        knownInCell.textContent = issue.knownIn.join(', ');
-
-        const summaryCell = document.createElement('td');
-        renderSummaryCell(summaryCell, issue);
-
-        row.appendChild(idCell);
-        row.appendChild(knownInCell);
-        row.appendChild(summaryCell);
-        tbody.appendChild(row);
-    });
-    table.appendChild(tbody);
-    addTableCellLabels(table);
-    container.appendChild(table);
+    const summaryCell = row.insertCell();
+    summaryCell.dataset.label = 'Summary';
+    renderSummaryCell(summaryCell, issue);
+    return row;
 }
 
 function addTableCellLabels(table) {
@@ -418,10 +373,6 @@ function addTableCellLabels(table) {
             cell.setAttribute('data-label', label);
         });
     });
-}
-
-function dedupeAddressedIssues(issues) {
-    return dedupeIssues(issues, 'addressedIn');
 }
 
 function dedupeIssues(issues, versionKey) {
