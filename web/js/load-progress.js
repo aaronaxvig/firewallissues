@@ -47,10 +47,11 @@ export function createStage(unit) {
         unit,
         total: null,
         done: 0,
+        cached: 0,
         totalWeight: 0,
         doneWeight: 0,
         start(total, totalWeight = total) {
-            Object.assign(this, { total, totalWeight, done: 0, doneWeight: 0 });
+            Object.assign(this, { total, totalWeight, done: 0, cached: 0, doneWeight: 0 });
         },
         advance(weight = 1) {
             this.done++;
@@ -63,9 +64,11 @@ export function createStage(unit) {
             return this.totalWeight === 0 ? 1 : Math.min(1, this.doneWeight / this.totalWeight);
         },
         get label() {
-            return this.total === null
-                ? 'Waiting'
-                : `${this.done.toLocaleString()} / ${this.total.toLocaleString()} ${this.unit}`;
+            if (this.total === null) {
+                return 'Waiting';
+            }
+            const cached = this.cached > 0 ? ` (${this.cached.toLocaleString()} cached)` : '';
+            return `${this.done.toLocaleString()} / ${this.total.toLocaleString()} ${this.unit}${cached}`;
         }
     };
 }

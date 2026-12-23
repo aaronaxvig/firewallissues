@@ -53,6 +53,18 @@ const DRAW_SHARE = 0.35;
 
 let currentLoad = null;
 
+// The browser reports here, just after each download, whether it used its own cache. Reading the page's list of
+// resources instead would miss files, because browsers stop adding to it after 250.
+if (typeof PerformanceObserver === 'function') {
+    new PerformanceObserver(list => {
+        list.getEntries().forEach(entry => {
+            if (entry.transferSize === 0 && entry.decodedBodySize > 0 && currentLoad?.requestedUrls.delete(entry.name)) {
+                currentLoad.stages.download.cached++;
+            }
+        });
+    }).observe({ type: 'resource' });
+}
+
 /** Loads and shows the selected files. A newer call replaces one that is still running. */
 export async function loadIssuesForCheckedPaths({
     issueTypeFilters,
@@ -75,14 +87,18 @@ export async function loadIssuesForCheckedPaths({
 
     const types = Object.keys(SECTIONS).filter(type => issueTypeFilters[type]);
     const stages = { download: createStage('files'), process: createStage('issues') };
-    const load = { progress: showProgress(document.getElementById('load-progress'), stages) };
+    const load = {
+        stages,
+        requestedUrls: new Set(),
+        progress: showProgress(document.getElementById('load-progress'), stages)
+    };
     const isCancelled = () => currentLoad !== load;
     currentLoad = load;
 
     try {
         stages.download.start(types.reduce((sum, type) => sum + filesByType[type].length, 0));
         const issuesByType = await Promise.all(types.map(type =>
-            loadIssuesFromFiles(filesByType[type], type, () => stages.download.advance())
+            loadIssuesFromFiles(filesByType[type], type, load)
         ));
         await socialRefsReady;
         if (isCancelled()) {
@@ -124,25 +140,29 @@ export async function loadIssuesForCheckedPaths({
     }
 }
 
-async function loadIssuesFromFiles(fileRefs, issueType, onFileDone) {
+async function loadIssuesFromFiles(fileRefs, issueType, { stages, requestedUrls }) {
     const issuesByFile = await Promise.all(fileRefs.map(async ({ productKey, fileName }) => {
+        const filePath = `data/issues/${productKey}/${issueType}/${fileName}`;
+        if (issueFileDataCache.has(filePath)) {
+            stages.download.cached++;
+        } else {
+            requestedUrls.add(new URL(filePath, document.baseURI).href);
+        }
         try {
-            const data = await fetchIssueFile(productKey, fileName, issueType);
+            const data = await fetchIssueFile(filePath, fileName);
             const sourceVersion = getSourceVersionFromFileName(fileName);
             return normalizeIssuesFromPayload(data).map(issue => ({ ...issue, sourceVersion }));
         } catch (error) {
             console.error(`Error loading ${fileName}:`, error);
             return [];
         } finally {
-            onFileDone();
+            stages.download.advance();
         }
     }));
     return issuesByFile.flat();
 }
 
-function fetchIssueFile(productKey, fileName, issueType) {
-    const filePath = `data/issues/${productKey}/${issueType}/${fileName}`;
-
+function fetchIssueFile(filePath, fileName) {
     if (issueFileDataCache.has(filePath)) {
         return Promise.resolve(issueFileDataCache.get(filePath));
     }
