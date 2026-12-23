@@ -72,6 +72,23 @@ fixtures.forEach(fixtureId => {
     });
 });
 
+test('stray punctuation around a caveat is dropped from the description', () => {
+    const parse = html => parseIssuesFromHtmlTable(
+        `<table><tr><td>PAN-100001</td><td><div>${html}</div></td></tr></table>`,
+        { type: 'Addressed' }
+    )[0];
+    const caveat = '<tt>VM-Series only</tt>';
+
+    [`(${caveat}) Fixed`, `${caveat}) Fixed`, `(${caveat})) Fixed`, `(${caveat} Fixed`].forEach(html => {
+        const issue = parse(html);
+        assert.equal(issue.description, 'Fixed', html);
+        assert.equal(issue.caveat, 'VM-Series only', html);
+    });
+    assert.equal(parse('. Fixed').description, 'Fixed');
+    assert.equal(parse('(PA-7000 only) Fixed').description, '(PA-7000 only) Fixed');
+    assert.equal(parse('.pcap files are kept').description, '.pcap files are kept');
+});
+
 test('processIssues reports unchanged, modified, and new files distinctly', () => {
     const tempRoot = mkdtempSync(join(tmpdir(), 'firewallissues-process-'));
     const referenceRoot = join(tempRoot, 'reference');
