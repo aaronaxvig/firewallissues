@@ -1,0 +1,56 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row">
+      <th class="entry">
+        <div class="p">Issue ID</div>
+      </th>
+      <th class="entry">
+        <div class="p">Description</div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-336055</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On PA-54R-POE and PA-54R-POE-D-5G firewalls, the web interface lets
+          you enable and commit Vehicle Ignition Monitoring System (VIMS)
+          settings even when the firewall is connected to a low-voltage power
+          supply unit (LVPSU) or high-voltage power supply unit (HVPSU). VIMS
+          operates only with an Automotive Power Supply Unit (AMPSU), so the
+          settings do not take effect with a non-AMPSU power supply.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Enable VIMS only on firewalls
+          connected to an AMPSU.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-338304</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On PA-54R-POE and PA-54R-POE-D-5G firewalls managed by Panorama, you
+          can enable Vehicle Ignition Monitoring System (VIMS) in a template and
+          push it to firewalls connected to a low-voltage power supply unit
+          (LVPSU) or high-voltage power supply unit (HVPSU). Because VIMS
+          requires an Automotive Power Supply Unit (AMPSU), the configuration
+          does not take effect on firewalls that use a non-AMPSU power supply.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Enable VIMS in templates only for
+          firewalls connected to an AMPSU.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

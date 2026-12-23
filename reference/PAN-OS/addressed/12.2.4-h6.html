@@ -1,0 +1,163 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row">
+      <th class="entry">
+        <div class="p">Issue ID</div>
+      </th>
+      <th class="entry">
+        <div class="p">Description</div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-344069</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-460 and PA-520 firewalls only) Fixed an issue where the Simple
+          Network Management Protocol (SNMP) daemon would unexpectedly terminate
+          when serving SNMP table requests related to cellular Management
+          Information Bases (MIBs), which occurred when the firewall attempted
+          to process these requests on hardware that did not include a cellular
+          modem. With this fix, the SNMP daemon now handles these requests
+          without interruption.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-343311</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where virtual machine (VM) firewalls experienced
+          unexpected reboots, which were triggered by
+          <span class="ph systemoutput">pan_task</span> segmentation faults
+          leading to <span class="ph systemoutput">all_task_X</span> restarts
+          exhaustion. With this fix, the firewalls no longer experienced these
+          unexpected reboots.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-341033</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          PAN-OS firewalls running in active/active high availability
+          configuration might experience crashes and an unexpected restart if
+          processing asymmetric traffic with session ownership set to first
+          packet/first packet. With this fix, the firewall maintains stable
+          operation.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-340894</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          PA-400 Family | Forced 100Mbps Full Duplex Link Flap Regression on
+          Copper Interfaces
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-339291</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          (Panorama virtual machines only) Fixed an issue where a Panorama
+          virtual machine would lose its serial number and other configuration
+          data during boot due to parsing errors in a configuration file. These
+          errors resulted from unsupported characters being stored in the
+          configuration, which originated from an Hypertext Markup Language
+          (HTML) block page received during a device telemetry request even when
+          telemetry was disabled. With this fix, Panorama virtual machines
+          retained their serial numbers and configuration data after a reboot.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-338789</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Management Plane memory utilization increased
+          rapidly, which led to out-of-memory events, high availability
+          failovers, and restarts of Management Plane processes. With this fix,
+          Management Plane memory utilization remains stable
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-337681</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where sessions were prematurely terminated due to
+          resource unavailability, which occurred even when the platform had not
+          reached its capacity limits. This issue was observed when decryption
+          was enabled for traffic from multiple remote network sites. With this
+          fix, sessions now utilize available resources correctly and are not
+          prematurely terminated.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-335037</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          (All firewalls and panorama deployments that include syslog clients in
+          logrcvr/logd) Fixed an issue where traffic logs were not forwarded to
+          CloudWatch. With this fix, traffic logs are forwarded as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-331617</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where traffic for certain websites was incorrectly
+          matched to a security policy, preventing access for users when using
+          specific web browsers, which occurred because the firewall used a
+          generic session category for policy matching. With this fix, traffic
+          correctly matches the intended security policy.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-325946</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on firewalls with QoS configured, packet buffer
+          utilization gradually increased after a commit and did not
+          decrease—even after a high availability (HA) failover—which required a
+          reboot to restore normal operation. With this fix, QoS-related packet
+          buffer resources are now properly released.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-324336</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where GlobalProtect iOS users were unable to connect
+          due to the firewall incorrectly reporting that the maximum number of
+          users was exceeded, even when the actual number of active users was
+          below the configured limit.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

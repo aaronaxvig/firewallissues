@@ -1,0 +1,465 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-259733</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Custom reports created in PAN-OS are not deleted as expected,
+          resulting in high memory use by the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >reportd</a
+          >
+          process. This can lead to issues, such as out-of-memory conditions,
+          content installation failures, and unexpected firewall reboots.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-259997</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          On PA-3410, PA-3420, and PA-3430 firewalls, the install fails when
+          upgrading from PAN-OS 10.2.3-h3 and later 10.2 releases to PAN-OS
+          10.2.10 due the number of configured vsys zones exceeding the zone
+          limit in PAN-OS 10.2.10. Workaround: Before installing PAN-OS 10.2.10,
+          reduce the number of security zones to 40 zones or fewer for PA-3410
+          and PA-3420 firewalls, and to 100 zones or fewer for PA-3430
+          firewalls.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-263208</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The firewall generates system alerts indicating that multiple
+          processes are exiting due to missed heartbeats. These alerts affect
+          processes such as mprelay, tund, dha, dssd, bfd, sdwadnd, and cmd.
+          While these alerts are active, the firewall does not respond to data
+          plane commands and displays the error
+          <span class="ph systemoutput"
+            >Server error : Dataplane is not up or invalid
+            target-dp(*.dp*)</span
+          >. After several hours, the affected processes restart, and the
+          firewall reboots unexpectedly. This issue can also occur on a
+          secondary device in a high availability (HA) configuration. This
+          behavior is observed after migrating a virtual system (vsys) to the
+          firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-264680</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-220 firewalls only) Device &gt; Setup is not displayed when the
+          Enterprise Data Loss Prevention (E-DLP) plugin is installed.
+          Workaround: Uninstall the Enterprise DLP plugin. 1. Log in to the
+          firewall web interface. 2. Select Device &gt; Plugins 3. Search for
+          dlp. 4. Uninstall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-265336</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Copper ports flap when generating a technical support file, executing
+          telemetry, or retrieving port status using a Management Data
+          Input/Output (MDIO) read.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-268229</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          If you configure an IPSec tunnel, when traffic from the tunnel
+          egresses the firewall on an ECMP route, the firewall stops responding.
+          Workaround: Disable ECMP for the virtual router or logical router to
+          avoid this issue.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-272085</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When DoH is enabled for DNS Security, multiple DoH transactions in a
+          single HTTP/1 connection might unexpectedly cause the firewall to
+          crash and reboot. Workaround: Manually disable DoH support for DNS
+          Security using the following CLI command: set deviceconfig setting
+          dns-over-https enable no. Alternatively, you can remove the DNS
+          Security configuration used to handle DoH traffic.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-285941</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When netflow is enabled, the logrcvr process might get stuck,
+          resulting in the local logging and log forwarding to stop functioning.
+          Running the debug log-receiver queue-stats on the CLI will show the
+          "Logs discarded (queue full)" field incrementing over time.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-291288</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          An active firewall might unexpectedly reboot due to a pan_task crash
+          caused by a page allocation failure. This issue is observed after a
+          period of runtime with traffic and telemetry collection. Based on
+          Nikola's feedback, revised the above description as follows: A memory
+          leak in the configd process might lead to an active firewall to reboot
+          due to an Out-of-Memory (OOM) condition. This issue is observed when
+          specific status commands, such as request log-collector forwarding
+          status are executed at high frequencies.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-292916</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/ngfw/release-notes/12-2/pan-os-12-2-5-known-and-addressed-issues/pan-os-12-2-5-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 12.2.5 Addressed Issues</a
+            >.</tt
+          >
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          After applying a patch to a firewall or Panorama HA pair, the HA sync
+          status is incorrectly reported and does not reflect the actual
+          synchronization state of the pair. Workaround: After applying the
+          patch, manually verify HA sync status and trigger a sync if needed:
+          request high-availability sync-to-remote running-config
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-294687</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (NGFW Clusters) In an NGFW cluster, the leader can't retrieve the HIP
+          Report from Panorama, nor synchronize it to the non-leader nodes.
+          Unlike HA Active/Passive mode, both leader and non-leader nodes
+          receive traffic in cluster mode. If the relevant HIP Report is
+          missing, policies involving HIP may not work properly. The expected
+          behavior is that when a non-leader node receives related traffic, it
+          should request the corresponding HIP Report from the leader.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-302196</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Multiple
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >all_task</a
+          >
+          dataplane processes stopped in rapid succession, causing high
+          availability (HA) state transition and failover, dataplane exit, and a
+          full system reboot when Advanced Threat Prevention "Allow on Max
+          Latency" (Device &gt; Setup &gt; Content-ID &gt; Threat Prevention
+          Inline Cloud Analysis) is disabled. Workaround: Disable Advanced
+          Threat Prevention by de-selecting "Enable cloud inline analysis" in
+          your Vulnerability Protection and Anti-spyware security profiles.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303959</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Traffic that is incorrectly identified as unknown-tcp/unknown-udp
+          eventually drops due to an App-ID resource limitation issue.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-325903</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          After upgrading Panorama™ to PAN-OS 12.1.5, custom administrators
+          assigned a role with the "Object Level Changes" setting disabled
+          observe that out-of-sync firewalls do not automatically populate in
+          the push scope. The push scope appears empty, requiring administrators
+          to manually select the firewalls for commit and push operations, even
+          though they have the necessary permissions. This behavior differs from
+          previous versions where out-of-sync firewalls automatically displayed.
+          Workaround: Manually select the relevant firewalls for the commit and
+          push operation within the push scope.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-328967</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When you run the
+          <span class="ph systemoutput">devicetelemetry -i hour -m</span>
+          command-line interface (CLI) command, it does not complete
+          successfully and returns an exception. This prevents you from
+          retrieving device telemetry information for the specified hourly
+          interval.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-329515</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When scheduling cellular firmware downloads on Panorama (Device
+          Deployment &gt; Cellular Firmware &gt; Schedule), the Files and
+          Devices fields are not populated in the UI for PA-54R-POE-5G
+          (BH/Eagle) devices. As a result, scheduled "Download Only" and
+          "Download and Install" operations for cellular firmware cannot be
+          configured through Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-330902</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          After restarting MongoDB (mdb) on Panorama using the request mongo set
+          mongo-update-sort-limit CLI command, push to devices (both full push
+          and selective push) fails. Workaround: Restart configd on Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-334725</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/ngfw/release-notes/12-2/pan-os-12-2-5-known-and-addressed-issues/pan-os-12-2-5-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 12.2.5 Addressed Issues</a
+            >.</tt
+          >
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The firewall cannot establish a connection to AIPD Cloud when its
+          management interface is configured exclusively with an IPv6 address
+          and an IPv6 Domain Name System (DNS) server.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-340028</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-5250 firewalls only) When replacing a faulty logging disk, the new
+          disk does not integrate into the redundant array of independent disks
+          (RAID). The firewall displays the error message: "Operation aborted on
+          drive Log2. 'Add' in progress in same raid disk pair". The
+          <span class="ph systemoutput">show system raid detail</span> command
+          shows the new disk's status as "not in use" and the overall logging
+          disk pair status as "clean, degraded".
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-340217</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Firewall removed the contents of all external dynamic list (EDL) files
+          during a scheduled (hourly, daily, weekly, or monthly) refresh. This
+          occurred when the certificate validation for one EDL changed from
+          passing to failing after that list had previously refreshed
+          successfully. External Dynamic Lists (EDLs) intermittently resolve to
+          <span class="ph systemoutput">0.0.0.0/32</span> during configuration
+          re-parsing. This occurs when configuration re-parsing is triggered by
+          content updates or
+          <span class="ph systemoutput">devsrvr-only</span> commits. When EDLs
+          resolve to <span class="ph systemoutput">0.0.0.0/32</span>, legitimate
+          Microsoft 365 and Exchange Online traffic is dropped by the
+          <span class="ph systemoutput">interzone-default</span> policy.
+          Workaround: Manually refresh the External Dynamic Lists using the
+          command
+          <span class="ph systemoutput"
+            >request system external-list refresh</span
+          >. This temporarily resolves the issue and restores traffic flow.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-340894</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-400 Series firewalls only) After upgrading to PAN-OS 12.2.x, data
+          plane copper interfaces configured for forced 100 Mbps Full Duplex
+          (<span class="ph systemoutput">100/full</span>) do not establish a
+          stable link. Instead, these interfaces continuously flap, preventing
+          network connectivity. This issue affects all PA-4xx platform
+          firewalls.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-341106</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Frontier Virtual Patching&nbsp; (FVP) is enabled on a Security
+          policy rule that matches traffic from clients to a GlobalProtect
+          portal or gateway hosted on the firewall, GlobalProtect SAML
+          authentication might fail and the firewall might discard the session.
+          Workaround: Do not apply a Security profile or profile group with FVP
+          enabled to Security policy rules that match traffic from clients to
+          the GlobalProtect portal and gateway.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342063</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When adding a new disk to a redundant array of independent disks
+          (RAID) configuration, the operation does not complete. The
+          <span class="ph systemoutput">show system raid detail</span> command
+          indicates that the disk pairs are "Busy" and show "Copy in progress",
+          but the RAID array addition remains unfinished.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-344842</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The SNMP daemon (snmpd) fails to start, and SNMP polling stops
+          working, when an SNMP text field (such as the SNMP Location or
+          Contact) contains a non-ASCII character, such as an en dash (–), and
+          the configuration is committed. The failure persists across reboots
+          and process restarts.
+        </div>
+        <div class="p">
+          Workaround: Replace any non-ASCII characters in the SNMP fields with
+          standard ASCII characters (for example, replace an en dash with a
+          hyphen), and then commit the configuration.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

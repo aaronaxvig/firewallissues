@@ -1,0 +1,265 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row">
+      <th class="entry">
+        <div class="p">Issue ID</div>
+      </th>
+      <th class="entry">
+        <div class="p">Description</div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PAN-341106</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Frontier Virtual Patching&nbsp; (FVP) is enabled on a Security
+          policy rule that matches traffic from clients to a GlobalProtect
+          portal or gateway hosted on the firewall, GlobalProtect SAML
+          authentication might fail and the firewall might discard the session.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Do not apply a Security profile or
+          profile group with FVP enabled to Security policy rules that match
+          traffic from clients to the GlobalProtect portal and gateway.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PAN-337866</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          NGFWs operating an Advanced Threat Prevention Plus license may
+          experience reduced throughput when a security policy references a
+          Vulnerability Protection profile when Frontier Virtual Patching is
+          enabled. The pre-filtering evaluation runs on all sessions matched by
+          the policy, which can reduce throughput compared to the same policy
+          without Frontier Virtual Patching enabled.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> If the throughput impact is
+          unacceptable for your deployment, disable Frontier Virtual Patching in
+          the Vulnerability Protection profile until this issue is resolved. You
+          can also limit Frontier Virtual Patching to a subset of security
+          policies that cover your highest-risk traffic rather than enabling it
+          on all policies.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-336055</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On PA-54R-POE and PA-54R-POE-D-5G firewalls, the web interface lets
+          you enable and commit Vehicle Ignition Monitoring System (VIMS)
+          settings even when the firewall is connected to a low-voltage power
+          supply unit (LVPSU) or high-voltage power supply unit (HVPSU). VIMS
+          operates only with an Automotive Power Supply Unit (AMPSU), so the
+          settings do not take effect with a non-AMPSU power supply.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Enable VIMS only on firewalls
+          connected to an AMPSU.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-338304</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On PA-54R-POE and PA-54R-POE-D-5G firewalls managed by Panorama, you
+          can enable Vehicle Ignition Monitoring System (VIMS) in a template and
+          push it to firewalls connected to a low-voltage power supply unit
+          (LVPSU) or high-voltage power supply unit (HVPSU). Because VIMS
+          requires an Automotive Power Supply Unit (AMPSU), the configuration
+          does not take effect on firewalls that use a non-AMPSU power supply.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Enable VIMS in templates only for
+          firewalls connected to an AMPSU.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-335314</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          After you download new cellular firmware, the firmware does not always
+          appear in the output of the CLI show command, although it is listed as
+          expected in the web interface.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-330974</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          If Azure hotplug events occur, the firewall may experience a crash and
+          data interfaces may transition to an unknown state, leading to traffic
+          disruption.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-330381</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          When firewalls are configured in a cluster operating in default mode,
+          IP-Tag, User-Tag, and IP-Port mappings registered on the leader node
+          do not synchronize to the follower node. On the follower node,
+          commands such as
+          <span class="ph systemoutput">show object registered-ip all</span> and
+          <span class="ph systemoutput">show object registered-user all</span>
+          display no registered entries for these data types, even though they
+          are present on the leader. This prevents Dynamic Address Group (DAG)
+          and Dynamic User Group (DUG) based security policies, which rely on
+          these mappings, from functioning correctly on the follower node. As a
+          result, traffic routed through the follower node does not match these
+          policies, leading to an inconsistent security posture across the
+          cluster. Workaround: Configure the firewall cluster to operate in ICD
+          mode. This enables the correct synchronization of IP-Tag, User-Tag,
+          and IP-Port mappings between the leader and follower nodes.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-330183</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On NGFW and Panorama® management server running PAN-OS 12.2.2 or
+          earlier, the Source column for Advanced IP Defense predefined external
+          dynamic lists (EDLs) displays the human-readable Name instead of the
+          actual source identifier. For example, the Source column shows Palo
+          Alto Networks - Adv. IP Defense: Exposed vulnerable services rather
+          than panw-aipd-vuln-svcs-ip-list.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-329606</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On BH (PA-54R-POE) firewalls, SCP export and import of cellular
+          firmware files fail from the CLI. Running request cellular firmware
+          scp-export or request cellular firmware scp-import returns a server
+          error.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-329515</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          When scheduling cellular firmware downloads on Panorama (Device
+          Deployment &gt; Cellular Firmware &gt; Schedule), the Files and
+          Devices fields are not populated in the UI for PA-54R-POE-5G
+          (BH/Eagle) devices. As a result, scheduled "Download Only" and
+          "Download and Install" operations for cellular firmware cannot be
+          configured through Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-327390</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-5510 firewalls only) When a Quality of Service (QoS) profile is
+          configured with an Egress Max bandwidth limit on an interface, the
+          firewall does not enforce the configured limit. Traffic throughput can
+          exceed the specified Egress Max value. For example, if a QoS profile
+          is set to an Egress Max of 5000 Mbps, the actual traffic throughput
+          might be higher, such as 5.57 Gbps. Despite exceeding the configured
+          limit, no traffic drops occur, indicating that the shaping is not
+          active. You can observe this by using the
+          <span class="ph systemoutput"
+            >show qos interface &amp;lt;interface_name&amp;gt; throughput
+            &amp;lt;qid&amp;gt;</span
+          >
+          command, which displays total throughput exceeding the configured
+          maximum.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-312914</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          When you click the help icon (<span class="ph systemoutput">?</span>)
+          in the user interface to access documentation for the Advance Mode
+          CUID feature, the system redirects you to a blank page. As a result,
+          the required configuration documentation for this feature is not
+          displayed.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-305734</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          On firewalls with 5G cellular interfaces, the default auto MTU value
+          of 1428 bytes causes IP fragmentation errors and out-of-order packets,
+          resulting in degraded throughput performance on cellular connections.
+        </div>
+        <div class="p">
+          Workaround: Manually set the cellular interface MTU to 1500 bytes
+          instead of using the auto MTU default.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-294752</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          In any 15-second interval, if connectivity (CI or management) on a
+          GW-Node (not P-Node) changes more than once, with each change
+          occurring on a different node and affecting a different link, the
+          cluster loses its leader, all routing protocols fail, and traffic is
+          blackholed if route changes occur in the network.
+        </div>
+        <div class="p">
+          Workaround: Reboot nodes that are in a FAILED state or suspend and
+          unsuspend any online GW-Node (not P-Node).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-289524</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          In PAN-OS 12.1.2 and later and PAN-OS 12.2.2 and later releases,
+          PAN-OS can obtain resolved IP addresses from a load-balanced DNS
+          server and use them in a policy match. However, this functionality
+          does not work as intended when the DNS cache reuse flag is enabled.
+          When the DNS cache reuse flag is enabled, the DNS resolution works as
+          if the load-balanced DNS flag (for an address object) is disabled.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
