@@ -1,0 +1,280 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25.316455696202528%" />
+    <col style="width: 74.68354430379746%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-237935</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Extended the offline PAN-DB, Panorama, and WildFire certificates which
+          were previously set to expire on September 2, 2024.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-237876</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Extended the firewall Panorama root CA certificate which was
+          previously set to expire on April 7th, 2024.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-235585</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when custom signatures and predefined signatures
+          shared the same literal pattern part, the custom signature caused an
+          incorrect calculation for the length of the predefined signature,
+          which resulted in App-ID not detected correctly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-234929</b></div>
+      </td>
+      <td class="entry relcol">
+        Fixed an issue where tabs in the <b class="ph b">ACC</b> such as
+        <b class="ph b">Network Activity</b>
+        <b class="ph b">Threat Activity</b> and
+        <b class="ph b">Blocked Activity</b> did not display data when you
+        applied a <b class="ph b">Time</b> filter of
+        <b class="ph b">Last 15 Minutes</b>, <b class="ph b">Last Hour</b>,
+        <b class="ph b">Last 6 Hours</b>, or <b class="ph b">Last 12 Hours</b>,
+        and the data that was displayed with the
+        <b class="ph b">Last 24 Hours</b> filter was not accurate. Reports that
+        were run against summary logs also did not display accurate results.
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-234238</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a Security policy that referenced more than 30
+          HIP profiles caused buffer overflow, which caused other Security
+          policies with HIP profiles to misidentified users and traffic was
+          denied.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-232132</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where DNS response packets were malformed when an
+          Anti-Spyware Security Profile was enabled.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-231658</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where DNS resolution failed when interfaces were
+          configured as DHCP and a DNS server was provided via DHCP while also
+          statically configured with DNS servers.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry"><b class="ph b">PAN-231552</b></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where traffic returning from a third-party Security
+          chain was dropped.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-230106</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall was unable to retrieve the most
+          current external dynamic list information from the server due to
+          hostname resolution failure.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-228877</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-7050 firewalls only</tt>) Fixed an issue with
+          out-of-memory (OOM) conditions which caused slot restarts due to
+          <span class="ph systemoutput">pan_cmd</span> consuming more than
+          300MB.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-227539</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where excess WIF process memory use caused processes to
+          restart due to OOM conditions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-226792</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >logrcvr</a
+          >
+          process stored older content versions in the shared memory even when
+          newer content updates were installed.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-224954</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, after upgrading and rebooting a Panorama
+          appliance in Panorama or Log Collector mode, managed firewalls
+          continuously disconnected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-222002</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where content updates failed with the error message
+          <span class="ph systemoutput"
+            >Unable to get key pancontent-8.0.pass from cryptod. Error -9</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-221881</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where log ingestion to Panorama failed, which resulted
+          in missing logs under the
+          <span class="ph uicontrol">Monitor</span> tab.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-220790</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >reportd</a
+          >
+          process stopped responding, which caused Panorama to restart.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-215576</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <span class="ph systemoutput">userID-Agent</span> and
+          <span class="ph systemoutput">TS-Agent</span> certificates were set to
+          expire on November 18, 2024. With this fix, the expiration date has
+          been extended to January 2032.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-208400</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where pushing dynamic objects to the firewall did not
+          send all Panorama objects that matched the dynamic object filter when
+          <span class="ph uicontrol"
+            >Share Unused Address and Service Objects with Device</span
+          >
+          was selected on Panorama.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

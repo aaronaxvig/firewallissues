@@ -1,0 +1,56 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 34%" />
+    <col style="width: 66%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342422</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-16-known-and-addressed-issues/pan-os-11-2-16-h3-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 11.2.16-h3 Addressed Issues</a
+            ></tt
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The SNMP daemon (snmpd) fails to start, and SNMP polling stops
+          working, when an SNMP text field (such as the SNMP
+          <span class="ph uicontrol">Location</span> or
+          <span class="ph uicontrol">Contact</span>) contains a non-ASCII
+          character, such as an en dash (–), and the configuration is committed.
+          The failure persists across reboots and process restarts.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround</b>: Replace any non-ASCII characters in
+          the SNMP fields with standard ASCII characters (for example, replace
+          an en dash with a hyphen), and then commit the configuration.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
