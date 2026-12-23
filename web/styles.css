@@ -699,6 +699,10 @@ li:hover {
         width: 100%;
     }
 
+    .content {
+        width: 100%;
+    }
+
     .checkbox-tree {
         --checkbox-tree-indent: 12px;
     }
@@ -732,6 +736,11 @@ li:hover {
 
     .top-links {
         gap: 12px;
+    }
+
+    /* The text can be too long to share a line, and wrapping during a load would make the page jump. */
+    .load-progress-stage {
+        grid-template-columns: 1fr;
     }
 
     .issue-filters {

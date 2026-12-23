@@ -17,6 +17,14 @@ test('a stage reports weighted progress and only reaches 1 when every item is do
     assert.equal(stage.fraction, 1);
 });
 
+test('a stage mentions cached items only when there are some', () => {
+    const stage = createStage('files');
+    stage.start(1200);
+    assert.equal(stage.label, '0 / 1,200 files');
+    stage.cached = 1100;
+    assert.equal(stage.label, '0 / 1,200 files (1,100 cached)');
+});
+
 test('a stage with nothing to do is complete', () => {
     const stage = createStage('issues');
     stage.start(0);
