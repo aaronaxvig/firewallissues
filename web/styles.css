@@ -183,6 +183,34 @@ h2 {
     padding-bottom: 8px;
 }
 
+.issue-details > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.issue-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.issue-details > summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.issue-details > summary h2::before {
+    display: inline-block;
+    margin-right: 10px;
+    color: var(--text-muted);
+    content: "▶";
+    font-size: 0.6em;
+    vertical-align: middle;
+    transition: transform 120ms ease;
+}
+
+.issue-details[open] > summary h2::before {
+    transform: rotate(90deg);
+}
+
 .issue-count {
     color: var(--text-muted);
     font-weight: 500;

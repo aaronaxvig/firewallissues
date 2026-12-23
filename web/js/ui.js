@@ -1,4 +1,5 @@
 const TYPE_FILTER_KEY = 'bugmedley.ui.typeFilters.v1';
+const COLLAPSED_KEY = 'bugmedley.ui.collapsedSections.v1';
 
 let issueSearchTerms = [];
 let issueTypeFilters = loadTypeFilters();
@@ -25,6 +26,7 @@ function saveTypeFilters() {
 export function initializeUI({ onSelectionChange }) {
     initializeIssueSearch();
     initializeIssueTypeFilters(onSelectionChange);
+    initializeCollapsibleSections();
     updateIssueSectionVisibility();
     updateIssueCounts();
 }
@@ -104,6 +106,30 @@ function initializeIssueTypeFilters(onSelectionChange) {
         if (typeof onSelectionChange === 'function') {
             onSelectionChange();
         }
+    });
+}
+
+function initializeCollapsibleSections() {
+    let collapsed = {};
+    try {
+        collapsed = JSON.parse(localStorage.getItem(COLLAPSED_KEY)) ?? {};
+    } catch (_) {}
+
+    // A link to one release should show its issues.
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('release')) {
+        collapsed[params.get('type') === 'known' ? 'known' : 'addressed'] = false;
+    }
+
+    ['addressed', 'known'].forEach(type => {
+        const details = document.getElementById(`${type}-details`);
+        details.open = collapsed[type] !== true;
+        details.addEventListener('toggle', () => {
+            collapsed[type] = !details.open;
+            try {
+                localStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsed));
+            } catch (_) {}
+        });
     });
 }
 
