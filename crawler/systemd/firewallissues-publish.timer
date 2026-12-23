@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish crawled PAN-OS reference files daily
+
+[Timer]
+OnCalendar=*-*-* 06:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

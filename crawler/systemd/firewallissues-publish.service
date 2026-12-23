@@ -1,0 +1,16 @@
+[Unit]
+Description=Open or update a pull request with crawled PAN-OS reference files
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Same values as firewallissues-crawler.service.
+User=firewallissues
+WorkingDirectory=/srv/firewallissues
+# Wait for a crawler run to finish; the next ones are skipped until this ends.
+ExecStart=/usr/bin/flock --timeout 300 . /usr/bin/node crawler/cli.mjs publish
+TimeoutStartSec=30min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
