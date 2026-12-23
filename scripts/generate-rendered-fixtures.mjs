@@ -1,6 +1,8 @@
 /**
  * Generates expected-parsed.json for each fixture directory that contains expected.md.
- * Run manually: node scripts/generate-rendered-fixtures.mjs
+ * Run manually after an intended change to how issues are parsed or displayed, and review the differences:
+ *   npm run update:fixtures
+ * This must not be part of a build that runs the tests, because they would then compare the code with itself.
  */
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';

@@ -43,8 +43,10 @@ which:
 - Reads all reference HTML files from `reference/` and converts them to
   Markdown issue files in `web/data/issues/`.
 - Regenerates `web/data/products.json` and the product-tree manifest.
-- Rebuilds the rendered test fixtures.
 - Runs the test suite before deploying the site.
+
+After an intended change to how issues are displayed, run `npm run update:fixtures`
+and review the changes it makes to `test/fixtures/`.
 
 You can also run these steps locally:
 ```bash
@@ -61,8 +63,7 @@ or debugging the HTML-to-Markdown conversion logic.
 
 ### Notes ###
 
-Generated files (`web/data/products.json`, `web/data/issues/`,
-`test/fixtures/`) are intentionally committed so a clone of the repository
+Generated files (`web/data/products.json`, `web/data/issues/`) are intentionally committed so a clone of the repository
 contains a ready-to-serve snapshot of the website without requiring Node.js or
 a build step. They may lag behind the reference source files when contributors
 do not regenerate them before committing. The reference source files are
