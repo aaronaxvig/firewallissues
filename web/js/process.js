@@ -185,7 +185,9 @@ function extractIssueDetails(cell, options = {}) {
     }
 
     let description = extractCellText(clone, { includeInlineCode });
-    description = description.replace(/^\(\s*\)\s*/, '').trim();
+    // Drop what was around the caveat. The source has typos such as "only) Fixed", "(only)) Fixed" and ". Fixed".
+    description = description.replace(/^(?:[\s)]|[.,:;](?=\s)|\((?=[\s)]))+/, '');
+    description = description.trim();
 
     return {
         description,
