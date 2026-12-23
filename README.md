@@ -67,9 +67,36 @@ canonical; the Gitea deployment workflow regenerates the derived files before
 testing and publishing the site, so the hosted version does not depend on the
 committed snapshot being current.
 
-There is intentionally no automated scaping of Palo Alto's website, to avoid abuse of server resources.  Also releases are not that frequent.  A crawler to grab some data from the Common Crawl dataset was started but never really finished.
+Automated fetching of Palo Alto's website is deliberately slow, to avoid abuse of server resources: see [Crawler](#crawler).
 
 Some data was collected early on when the HTMLTable -> Markdown code was kind of bad, so the formatting of the issue write-up tends to be bad on those.  Mostly PAN-OS 10 and 11 stuff.
+
+## Crawler ##
+
+`crawler/` keeps the PAN-OS reference files up to date.  Other products are still added by hand.
+
+```bash
+node crawler/cli.mjs plan      # show the queue; never uses the network
+node crawler/cli.mjs step      # make at most one request, then exit
+node crawler/cli.mjs review    # list pages that need a person to look
+```
+
+Run `step` from a timer.  Each run makes at most one request, and none within 5 minutes of the previous one, even if it
+is started more often.  Once a day that request is for the sitemap, which is how new and changed pages are found.  Only
+the page's HTML is requested, not its images or scripts.
+
+- Order: releases missing from the site, releases with no reference file, changed known-issue pages, then changed
+  addressed-issue pages.
+- Palo Alto often gives every page for a PAN-OS version (such as 11.1) a new date at once, even if few or none of them
+  really changed.  When more than 3 pages of one kind have new dates, only 3 are fetched: the newest release and the two
+  checked longest ago.  If their issues are unchanged the rest are skipped until their dates change again; otherwise
+  they are all fetched.  A small correction on a page outside the sample can be missed.
+- A 403 or 429 response, or three errors in a row, stops all requests for at least 24 hours.
+- A reference file is written only when its issues changed.  If a page looks wrong (different version in the heading,
+  missing table, issue count down more than 20%) the file is left alone and the page is listed by `review`.
+- Pages that list no issues are remembered, and checked again only when their date changes.
+
+State and the raw pages are kept in `~/.local/state/firewallissues-crawler`.  The crawler does not commit or push.
 
 ## External references ##
 
