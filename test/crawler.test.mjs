@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadState, MIN_INTERVAL_MS, SITEMAP_URL, step } from '../crawler/crawler.mjs';
@@ -235,13 +234,9 @@ test('a missing or redirected page is flagged without being followed', async t =
     assert.equal(box.requests.length, 2);
 });
 
-test('a running step blocks another, and a stale lock is cleared', async t => {
+test('a second run started during a request does not make its own', async t => {
     const box = await sandbox(t, { [SITEMAP_URL]: { body: sitemap([[urlFor('12.1.1'), '2026-12-20']]) } });
-    await mkdir(box.stateDir, { recursive: true });
-    await writeFile(join(box.stateDir, 'lock'), String(process.pid));
-    assert.equal((await box.run(NOW)).action, 'busy');
-    assert.equal(box.requests.length, 0);
-    await writeFile(join(box.stateDir, 'lock'), '999999999');
-    assert.equal((await box.run(NOW)).action, 'sitemap');
-    assert.equal(existsSync(join(box.stateDir, 'lock')), false);
+    const results = await Promise.all([box.run(NOW), box.run(NOW + 1000)]);
+    assert.deepEqual(results.map(result => result.action), ['sitemap', 'waiting']);
+    assert.equal(box.requests.length, 1);
 });
