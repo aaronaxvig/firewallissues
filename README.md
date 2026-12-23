@@ -32,7 +32,10 @@ reference file, then let the automated pipeline handle the rest.
 4. Optionally update `reference/urls.json` with the source URL for the page
    (currently tracked manually; the file is a reference for the deployment
    workflow).
-5. Commit the reference HTML file(s) and submit a pull request.
+5. Run `npm run update:generated`, then commit the reference HTML file(s) and
+   `web/data/product-tree-manifest.json`, and submit a pull request.  Links that
+   people share store positions in that list, so it is append-only and must be
+   committed; the deployment fails if a new release is missing from it.
 
 After a push to `main` (or a manual run from the Actions page), the Gitea
 Actions deployment workflow automatically runs `npm run update:generated`,
@@ -102,7 +105,8 @@ State and the raw pages are kept in `~/.local/state/firewallissues-crawler`.
 `publish` puts everything the crawler has written since the last merge into one commit on top of `main`, rebuilds the
 site and runs the tests in a temporary copy, and pushes to Gitea's `refs/for/main`, which opens a pull request.  While
 that pull request is open, later runs update it.  Its description stays as it was on the first day; the commit message
-always has the current list.  Only reference files are included.  If the tests fail the pull request says so.  If you
+always has the current list.  Only reference files and the append-only list behind shared
+links (`web/data/product-tree-manifest.json`) are included.  If the tests fail the pull request says so.  If you
 close it without merging, nothing is pushed until the crawler finds something new, and then everything is offered again.
 
 ### Setting it up ###
