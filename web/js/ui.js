@@ -39,11 +39,7 @@ export function applyIssueSearchFilter() {
     issueItems.forEach(item => {
         const itemText = item.textContent.toLowerCase();
         const matches = issueSearchTerms.length === 0 || issueSearchTerms.every(term => itemText.includes(term));
-        if (item.tagName === 'TR') {
-            item.style.display = matches ? 'table-row' : 'none';
-        } else {
-            item.style.display = matches ? '' : 'none';
-        }
+        item.style.display = matches ? '' : 'none';
     });
 
     updateIssueCounts();

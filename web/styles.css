@@ -189,6 +189,52 @@ h2 {
     font-size: 0.9em;
 }
 
+.load-progress {
+    display: grid;
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 15px;
+    background: var(--surface);
+    font-size: 14px;
+}
+
+.load-progress[hidden] {
+    display: none;
+}
+
+/* The counts are only known once loading is done. */
+.load-progress:not([hidden]) ~ section .issue-count {
+    visibility: hidden;
+}
+
+.load-progress-stage {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+}
+
+.load-progress-text {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.load-progress-track {
+    grid-column: 1 / -1;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--surface-strong);
+    overflow: hidden;
+}
+
+.load-progress-fill {
+    height: 100%;
+    background: var(--focus);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+}
+
 ul {
     list-style-type: none;
     padding: 0;
@@ -273,6 +319,55 @@ li {
 
 li:hover {
     background-color: var(--hover);
+}
+
+/* Rows are grids because content-visibility, which skips layout of off-screen rows, has no effect on table rows.
+   Without it, thousands of issues freeze the page for seconds. */
+.issue-list-table > tbody > tr {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 85px;
+}
+
+@media (min-width: 701px) {
+    .issue-list-table,
+    .issue-list-table > thead,
+    .issue-list-table > tbody {
+        display: block;
+    }
+
+    .issue-list-table {
+        border-bottom: 0;
+    }
+
+    .issue-list-table > thead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .issue-list-table > thead > tr,
+    .issue-list-table > tbody > tr {
+        display: grid;
+        grid-template-columns: 160px 180px minmax(0, 1fr);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .issue-list-table > thead > tr > th,
+    .issue-list-table > tbody > tr > td {
+        width: auto;
+        min-width: 0;
+        border-width: 0 0 0 1px;
+        overflow-wrap: break-word;
+    }
+
+    .issue-list-table > thead > tr > :first-child,
+    .issue-list-table > tbody > tr > :first-child {
+        border-left: 0;
+    }
+
+    .issue-list-table > tbody > tr > td:last-child {
+        overflow-x: auto;
+    }
 }
 
 .statistics-container {
