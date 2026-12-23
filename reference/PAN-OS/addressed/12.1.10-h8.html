@@ -1,0 +1,466 @@
+<table class="table">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 50%" />
+    <col style="width: 50%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">Issue ID</th>
+      <th class="entry">Description</th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixes were made to address the following CVEs:
+          <ul
+            id="pan_os_12_1_10_h8_addressed_issues_ul-cve-12-1-10-h7"
+            class="ul"
+          >
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0343"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0343</a
+              >
+            </li>
+            <li class="li">
+              <a
+                class="xref"
+                href="https://security.paloaltonetworks.com/CVE-2026-0342"
+                title=""
+                data-scope="external"
+                data-format="html"
+                data-type=""
+                target="_blank"
+                >CVE-2026-0342</a
+              >
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342135</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-7500 firewalls only) Fixed an issue where firewalls experienced
+          high session resource utilization on Network Processing Card (NPC)
+          dataplane cards, which occurred because IPTRAILER exception packets
+          created sessions on the NPC instead of the Data Processing Card (DPC).
+          With this fix, sessions are correctly processed, preventing excessive
+          resource utilization on the NPC.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-342042</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Panorama™ did not display correlation events
+          after an upgrade from PAN-OS 11.2 to PAN-OS 12.1. With this fix,
+          Panorama™ properly displays correlation events.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-341482</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-7500 firewalls only) Fixed an issue where the MPC console baud
+          rate changed from the default 115200, which prevented console access
+          at that rate. With this fix, the MPC console stays at the default baud
+          rate of 115200.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-341081</b></div>
+      </td>
+      <td class="entry relcol">
+        Fixed an issue where Panorama entered the maintenance mode because of an
+        uninitialized variable.
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-340135</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where specific Anti-Spyware signature policy categories
+          were incorrectly replaced with a generic setting after an upgrade,
+          which caused the signature policy to apply the same action to all
+          category traffic, leading to service impact for multiple applications.
+          With this fix, Anti-Spyware signature policies correctly retain their
+          intended category settings after an upgrade.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-339458</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-3400 Series firewalls only) Fixed an issue where Open Shortest
+          Path First (OSPF) static route redistribution into Area 0 failed on an
+          Area Border Router (ABR), which prevented the proper advertisement of
+          routes from a Not-So-Stubby Area (NSSA) into the OSPF backbone area
+          and resulted in subnets becoming unreachable. With this fix, route
+          redistribution functions as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-339141</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-3410 and PA-3430 firewalls only) Fixed an issue where commit
+          operations on firewalls configured with advanced routing and OSPF
+          enabled would report a misleading OSPF warning message, such as "If
+          ospf router ID changed,it require restart ospf processor(Module:
+          routed);", when the actual commit failure was due to an unrelated
+          configuration error. This occurred when a static route referenced a
+          next-hop IP that was not reachable via any assigned logical router
+          interface, which caused the system to incorrectly prioritize a benign
+          OSPF informational warning over the critical configuration parsing
+          error. With this fix, the system now accurately reports the primary
+          cause of commit failures.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338980</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (Bootstrapped VM-Series firewalls managed by Panorama) Fixed an issue
+          where bootstrapped VM-Series (virtual machine) firewalls managed by
+          Panorama™ did not apply the App &amp; Threat update schedule pushed
+          from Panorama, which occurred because an existing download-only
+          schedule in the local firewall configuration took precedence. With
+          this fix, the firewalls properly apply the schedule from Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338366</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-5260 firewalls only) Fixed an issue where GlobalProtect®
+          multi-factor authentication (MFA) would fail intermittently when
+          RADIUS server profiles used a Fully Qualified Domain Name (FQDN). This
+          occurred because a Domain Name System (DNS) update for any FQDN
+          tracked by the authentication daemon triggered a global rebuild of all
+          authentication server contexts, which destroyed active RADIUS
+          challenge-response sessions. With this fix, authentication server
+          contexts are rebuilt only for the specific server profiles whose FQDN
+          resolved to a new IP address, preserving active challenge-response
+          sessions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-338235</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-5410 firewalls in high availability (HA) configuration only) Fixed
+          an issue where firewalls experienced unexpected and recurring reboots,
+          which occurred when an internal process terminated unexpectedly and
+          caused the dataplane to become unresponsive. With this fix, the
+          firewalls maintain stable operation.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-337681</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where sessions were prematurely terminated due to
+          resource unavailability, which occurred even when the platform had not
+          reached its capacity limits. This issue was observed when decryption
+          was enabled for traffic from multiple remote network sites. With this
+          fix, sessions now utilize available resources correctly and are not
+          prematurely terminated.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-336920</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-5220 firewalls only) Fixed an issue where BGP-to-OSPF and
+          OSPF-to-BGP route redistribution stopped after a configuration commit
+          under the Logical Router, which caused OSPF routes to take an extended
+          period to stabilize. With this fix, route redistribution functions as
+          expected after configuration commits.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-336014</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where firewalls intermittently lost their connection to
+          the Strata Logging Service, which caused logging to stop until the
+          connection was re-established. With this fix, firewalls maintain a
+          stable connection to the Strata Logging Service.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-335548</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Panorama Push to Devices window displayed an
+          empty or incomplete push scope, even when managed devices were out of
+          sync, which prevented devices from appearing in the push scope after
+          certain configuration changes. With this fix, the push scope
+          accurately displays all relevant devices.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-332859</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (PA-5250 firewalls only) Fixed an issue where Cisco voice calls would
+          drop during Barge or cBarge operations on shared lines, which occurred
+          because the firewall did not properly process mid-call media shifts
+          during these operations. With this fix, Cisco multi-party voice
+          signaling and media redirection complete seamlessly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-331826</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where using the
+          <span class="ph systemoutput">scp-server-connection</span> command
+          would cause the system to become unresponsive. With this fix, the
+          command now functions as expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-329949</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (AWS VM-Series firewalls in active/passive HA configuration with
+          interface move mode) Fixed an issue where data plane interfaces did
+          not acquire DHCP IP addresses after an HA failover, which prevented
+          proper network connectivity. With this fix, interfaces correctly
+          obtained IP addresses.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-329817</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an XML API command intended to clear a Border
+          Gateway Protocol (BGP) adjacency for a specific neighbor would not
+          execute. This prevented administrators from programmatically resetting
+          BGP adjacencies. With this fix, the XML API command now functions as
+          expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-329518</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Panorama Monitor tab and CLI output were
+          blank and Elasticsearch entered a restart loop, which occurred after
+          upgrading Panorama to a specific PAN-OS version. With this fix,
+          Elasticsearch operates stably, and log data displays correctly in the
+          Monitor tab and CLI.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-329126</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a selective push from Panorama could replace
+          device-level template variable overrides on a firewall (for example,
+          HA peer IP addresses) with the template value. This could cause HA
+          firewalls to enter an active/active state or change HA IP addresses
+          unexpectedly. The issue occurred when Panorama could not read the
+          firewall's selective variable file during the push. With this fix,
+          Panorama aborts the push to that firewall and shows an error, so the
+          firewall keeps its override values.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-328544</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where shared objects would incorrectly remain visible
+          in the commit scope on Panorama after a successful push operation,
+          which led to objects appearing as pending changes even though they
+          were already applied to the managed firewalls. With this fix, Panorama
+          correctly reflects the state of pushed configurations.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-328414</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where firewalls would intermittently disconnect from
+          SLS. With this fix, connections to SLS remain stable.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-325946</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, on firewalls with QoS configured, packet buffer
+          utilization gradually increased after a commit and did not
+          decrease—even after a high availability (HA) failover—which required a
+          reboot to restore normal operation. With this fix, QoS-related packet
+          buffer resources are now properly released.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-324336</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where GlobalProtect iOS users were unable to connect
+          due to the firewall incorrectly reporting that the maximum number of
+          users was exceeded, even when the actual number of active users was
+          below the configured limit.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-317126</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (Firewalls in active/passive HA configuration only) Fixed an issue
+          where the running configuration incorrectly displayed an "out of sync"
+          status and different MD5 values between HA peers, which led to
+          misrepresentation of the synchronization state even when configuration
+          changes were successfully applied to the passive firewall. With this
+          fix, the synchronization status accurately reflects the configuration
+          state between HA peers.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-310214</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where changing the High Availability (HA) passive link
+          status mode through the user interface (UI) failed to apply the
+          configuration. With this fix, the UI correctly updates the passive
+          link status.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-301942</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where WildFire logs intermittently displayed an
+          incorrect <span class="ph uicontrol">block</span> action for file
+          transfers, even when the WildFire verdict was benign, no threats were
+          detected, and the file downloaded successfully.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
