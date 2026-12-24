@@ -1,0 +1,84 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-204118</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where browser sessions stopped responding device group
+          template admin users with access domains that had many device groups
+          or templates.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-199500</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when many NAT policy rules were configured, the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >pan_comm</a
+          >
+          process stopped responding after a configuration commit due to a high
+          number of debug messages.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-196874</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when the firewall accepted ICMP redirect
+          messages on the management interface, the firewall did not clear the
+          route from the cache.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-202247</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue with firewalls in HA configurations where the firewall
+          dropped IKE SA connections if the peer firewall received an
+          <span class="ph systemoutput">INVALID_SPI</span> message. This
+          occurred even though no IKE SA was associated with the SPI in the
+          received <span class="ph systemoutput">INVALID-SPI</span> payload.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

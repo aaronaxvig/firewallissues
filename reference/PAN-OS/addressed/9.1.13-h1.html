@@ -1,0 +1,70 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p"><b class="ph b">Description</b></div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-187151</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where tunnel-monitoring interface was incorrectly shown
+          as up instead of down.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-186937</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall dropped packets decrypted using the
+          SSL Decryption feature and Encapsulating Security Payload (ESP) IPSec
+          packets that originated from the same firewall. This occurred when
+          <span class="ph uicontrol">Strict IP Address Check</span> was enabled
+          in the zone protection profile (<span class="ph menucascade"
+            ><span class="ph uicontrol">Packet Based Attack</span
+            ><span class="ph uicontrol">IP Drop</span></span
+          >) and the packet's source IP address was the same as the egress
+          interface address.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-171104</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a race-condition check returned a false negative,
+          which caused a process (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >all_task</a
+          >) to stop responding and generate a core file.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

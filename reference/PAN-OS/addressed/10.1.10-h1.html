@@ -1,0 +1,337 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-223317</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SSL traffic failed with the error message:
+          <span class="ph systemoutput">Error: General TLS protocol error</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-219659</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where root partition frequently filled up and the
+          following error message was displayed:
+          <span class="ph systemoutput"
+            >Disk usage for / exceeds limit, xx percent in use, cleaning
+            filesystem</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-218947</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where logs were not displayed in Elasticsearch under
+          ingestion load.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-218335</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue with hardware destination MAC filtering on the Log
+          Processing Card (LPC) that caused the logging card interface to be
+          susceptible to unicast flooding.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-218001</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-400 Series firewalls only</tt>) Fixed an issue
+          where shutdown commands rebooted the system instead of correctly
+          triggering a shutdown.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-217681</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue caused by out of order TCP segments where the FIN flag
+          and TCP data was truncated in a packet, which resulted in
+          retransmission failure.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-217477</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the drop counter was incremented incorrectly.
+          Drop counter calculations did not account for failures to send out
+          logs from logrcvr/logd to syslog-ng.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-217169</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the logrcvr stopped forwarding logs to the syslog
+          server after a restart or crash.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-216984</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where internal path monitoring failed due to the
+          <span class="ph systemoutput">sysdagent</span> not responding.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-215911</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue that resulted in a race condition, which caused the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >configd</a
+          >
+          process to stop responding.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-215808</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, after upgrading to PAN-OS 10.1, the log
+          forwarding rate towards the syslog server was reduced. With this fix,
+          the overall log-forwarding rate has also been improved.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-215315</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the dataplane stopped responding due to ager and
+          inline packet processing occurring concurrently on different cores for
+          the same session.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-214990</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where firewall copper ports flapped intermittently when
+          device telemetry was enabled.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-214815</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SNMP queries were not replied to due to an
+          internal process timeout.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-214187</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where superreaders were able to execute the
+          <span class="ph userinput">request restart system</span> CLI command.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-214026</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when using an ECMP
+          <span class="ph systemoutput">weighted-round-robin</span> algorithm,
+          traffic was not redistributed among the links proportionally as
+          expected from the configuration.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-212877</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a race condition caused log flooding, which
+          caused the firewall to go into an unresponsive state.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-211887</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama that caused recently committed changes to
+          not be displayed when previewing the changes to push to device groups.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-210740</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed a memory leak issue related to the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >slotd</a
+          >
+          process.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-196116</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A new CLI command
+          <span class="ph userinput"
+            >debug log-receiver param-tuning syslog-threads</span
+          >
+          to increase the number of processing threads for syslog forwarding up
+          to 16 was added to address an issue where the syslog forwarding queue
+          depth approached its limit and the drop count increased.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-186579</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, after a hardware failure, the system log did not
+          include information about the failure.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-181724</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Panorama or firewall page remained open after
+          the session expired and you were unable to perform additional actions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-172853</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Panorama appliances running a PAN-OS 10.0 release
+          did not push the Security policy options
+          <span class="ph uicontrol">no-hip</span> and
+          <span class="ph uicontrol">quarantine</span> to firewalls running
+          PAN-OS 9.1.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

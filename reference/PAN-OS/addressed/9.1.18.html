@@ -1,0 +1,196 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-242561</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where GlobalProtect tunnels disconnected shortly after
+          being established when SSL was used as the transfer protocol.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-240688</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where LSVPN tunnels did not come up and did not switch
+          tunnel monitoring up.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-234596</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on firewalls in active/passive high availability (HA)
+          configurations where the passive firewall incorrectly became active
+          after a reboot.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-221208</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the tunnel monitor was unable to remain up when
+          Zone Protection with Strict IP was enabled and NAT Traversal was
+          applied.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-217465</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Panorama web interface became unresponsive
+          and displayed the error message
+          <span class="ph uicontrol">504 Gateway Not Reachable</span>.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-212860</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where changes to the SD-WAN database did not remove the
+          old entries.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-205255</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed a rare issue that caused the dataplane to restart unexpectedly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-201269</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where commits failed with the error message
+          <span class="ph systemoutput"
+            >IPv6 addresses are not allowed because IPv6-firewalling is
+            disabled</span
+          >
+          when Security policy rules had an address group with more than 1000
+          FQDN address objects.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-199214</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an intermittent issue where downloading
+          <span class="ph systemoutput">threat pcap</span> via XML API failed
+          with the following error message:
+          <span class="ph systemoutput"
+            >/opt/pancfg/session/pan/user_tmp/XXXXX/YYYYY.pcap does not
+            exist</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-196457</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where extraneous logs displayed in the Traffic log when
+          Security policy rule settings were changed.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-195342</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where, when you attempted to context switch
+          from a managed firewall on PAN-OS 10.1.7 or an earlier release back to
+          Panorama, the context switch failed with the following error message:
+          <span class="ph systemoutput"
+            >Could not find start token '@start@</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-180948</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an external dynamic list fetch failed with the
+          error message
+          <span class="ph systemoutput"
+            >Unable to fetch external dynamic list. Couldn't resolve host name.
+            Using old copy for refresh</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-159508</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an IPSec tunnel memory leak issue where IPSec tunnels failed
+          during rekey.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

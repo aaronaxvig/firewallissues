@@ -1,0 +1,136 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 38%" />
+    <col style="width: 62%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry"><div class="p">Description</div></th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-130069</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall incorrectly interpreted an external
+          dynamic list MineMeld instability error code as an empty external
+          dynamic list.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-125546</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a process failed to restart even when the system
+          logs displayed the following message:
+          <span class="ph systemoutput"
+            >virtual memory exceeded, restarting</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-125515</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on VM-Series firewalls where the firewall dropped all
+          traffic traversing from the dataplane to the management plane.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-125008</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on the firewalls where traffic logs generated with
+          incorrect policy rule names when the security policy rule names
+          contained more than 58 characters.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-123322</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >PA-3200 Series, PA-5200 Series, and PA-7000 Series firewalls
+            only</tt
+          >) Fixed an intermittent issue where a process (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >all_pktproc</a
+          >) stopped responding due to a Work Query Entry (WQE) corruption that
+          was caused by duplicate child sessions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-122421</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where third-party VPN clients were unable to connect to
+          GlobalProtect using IPSec due to a stale IKE/IPSec security
+          association (SA).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-114856</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A change was made to limit debug log visibility to superusers only.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-111708</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-3200 Series firewalls only</tt>) Fixed a rare
+          software issue that caused the dataplane to restart unexpectedly. To
+          leverage this fix, you must run the
+          <span class="ph systemoutput"
+            >debug dataplane set pow no-desched yes</span
+          >
+          CLI command (increases CPU utilization).
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

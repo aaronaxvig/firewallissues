@@ -1,0 +1,83 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 50%" />
+    <col style="width: 50%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176097</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue in an active/active HA configuration where the V-wire
+          interface on the active primary firewall forwarded the ICMP error code
+          packet that was received by the active secondary firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-174709</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an out-of-memory condition that occurred due to multiple
+          parallel jobs being created by the scheduled log export feature.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-172243</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where NetFlow traffic triggered a packet buffer leak.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-161496</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue when calculating the incremental checksum after a
+          post-NAT translation where the arguments to
+          <span class="ph userinput">pan_in_cksm32_diff</span> overflowed the
+          32-bit integer.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-136007</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where generating subordinate ECDSA Certificate
+          Authority (CA) certificates from the web interface failed if the
+          <span class="ph uicontrol">Common Name</span> field contained a space.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

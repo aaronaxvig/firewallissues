@@ -1,0 +1,345 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">WF500-5185</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">WF-500 Series only</tt>) Fixed an issue where high
+          disk use was observed due to an inadequate rotation of log files.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">WF500-5137</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <span class="ph systemoutput"
+            >show wildfire global last-device-registration all</span
+          >
+          CLI command incorrectly returned an error message:
+          <span class="ph systemoutput">Failed</span>, even when you registered
+          the firewall correctly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-134096</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where uploads for custom logos failed.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-133329</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where when viewing
+          <span class="ph uicontrol">Unused</span> Rule Usage in Policy
+          Optimizer, devices without a hit count had the incorrect date and time
+          instead of displaying no values. Now, if the rule has not been used,
+          the dates and times are displayed with a hyphen (-).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-133048</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5200 and PA-7000 Series only</tt>) Fixed an
+          issue where traffic was processed asymmetrically when using Internet
+          Protocol (IP) classifiers on virtual wire (vwire) subinterfaces.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-133040</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on WF-500 where a VM-Series firewall controller
+          crashed, which caused the WF-500 to stop file analysis.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-132449</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >pan_task</a
+          >
+          process crashed when debug was set as
+          <span class="ph systemoutput"
+            >debug dataplane packet-diag set log counter
+            flow_fwd_drop_noxmit</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-130262</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed a rare issue where 200 OK messages were dropped during the
+          offload of traffic for App-ID inspection.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-129692</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where VM-Series firewalls on Microsoft Azure
+          experienced traffic latency due to an incompatible driver.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-129658</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where GTP inspection stopped functioning after
+          unrelated changes in policy and a commit followed by a high
+          availability (HA) failover.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-128269</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >PA-5250, PA-5260, and PA-5280 firewalls with 100GB AOC cables
+            only</tt
+          >) Fixed an issue where after you upgraded the first peer in a high
+          availability (HA) configuration to a PAN-OS 9.0 release, the High
+          Speed Chassis Interconnect (HSCI) port did not come up due to an FEC
+          mismatch until after you finished upgrading the second peer.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-125122</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address a cleartext transmission of sensitive
+          information vulnerability in Palo Alto Networks PAN-OS and Panorama
+          that disclosed an authenticated PAN-OS administrator's PAN-OS session
+          cookie (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2020-2013"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2020-2013</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-124212</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where DHCP configuration was overriding the maximum
+          transmission unit (MTU) information set on the management interface by
+          the user.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-120350</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an Address Resolution Protocol (ARP) broadcast
+          storm potentially overloaded the Log Processing Card (LPC) and caused
+          the device to reboot.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-120105</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where email header information intermittently was not
+          present in threat logs.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-118091</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where application dependency warnings were displayed
+          after a commit when the policy rules containing the dependent
+          applications used different sources (one used user and the other used
+          groups).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-116383</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue with Panorama on AWS where the configuration of the
+          high availability (HA) pair became out of sync due to different plugin
+          versions being detected even though the same versions were installed
+          on both peers.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-111611</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the connection between the firewall and Cortex
+          Data Lake flapped if connections decreased.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-108992</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address an improper authorization vulnerability in
+          PAN-OS (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2020-1998"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2020-1998</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-100734</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address a buffer flow vulnerability in the PAN-OS
+          management interface where authenticated users were able to crash
+          system processes or execute arbitrary code with root privileges (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2020-2015"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2020-2015</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-100415</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address an external control of filename
+          vulnerability in the command processing of PAN-OS (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2020-2003"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2020-2003</a
+          >).
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,514 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">WF500-5568</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a firewall in FIPS mode running PAN-OS 8.1.18 or
+          a later version failed to connect with a WildFire appliance in normal
+          mode.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">WF500-5559</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an intermittent error while analyzing signed PE
+          samples on the WildFire appliance might have caused analysis failures.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry"><b class="ph b">PAN-174094</b></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SaaS Policy Recommendation didn’t work on
+          firewalls because the SaaS Security Inline policy recommendation
+          license check failed.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-172419</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where hot-swapping or hot-plugging a transceiver in the
+          HSCI-A or HSCI-B port on the PA-5450 firewall caused the firewall to
+          reboot unexpectedly.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-172386</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Passive PA-5450 firewalls in an HA active/passive configuration
+            only</tt
+          >) Fixed an issue where, when the ports do not link up initially due
+          to local or remote faults, the firewall continued to process traffic
+          even when its port(s) were in a Disabled state.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-172063</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the outbound/inbound interface was not populated
+          for session logs that were forwarded to Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-171898</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where
+          firewalls did not get full 10G throughput when traffic was sent from
+          100G or 40G interfaces to 10G interfaces.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-171750</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where
+          the HSCI interface didn’t recognize a hot-swapped 40G or 100G
+          transceiver.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-171703</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where
+          <span class="ph uicontrol">GlobalProtect Activity</span> did not
+          display when a device group was selected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-171290</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Panorama deployed in Google Cloud Platform (GCP)
+          failed to the renew management server DHCP IP.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170936</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall egressed offloaded frames out of
+          order after an explicit commit (<span class="ph uicontrol"
+            >Commit</span
+          >
+          on the firewall or
+          <span class="ph uicontrol">Commit All Changes</span> on Panorama) or
+          an implicit comment such as an Antivirus update, Dynamic Update, or
+          WildFire update.
+        </div>
+        <div class="p">
+          <span class="ph uicontrol">Note</span> This issue persists for a
+          network-related configuration and commit.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170825</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when a partial
+          <span class="ph uicontrol">Preview Change</span> job failed, a process
+          (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >configd</a
+          >) stopped responding.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170740</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue with the google-docs-uploading application that
+          occurred if a Security policy rule was applied to a Security profile
+          and traffic was decrypted.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170610</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SD-WAN SaaS monitoring traffic was incorrectly
+          dropped by a Security policy that included a deny rule.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170473</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SSL traffic wasn’t decrypted on inbound
+          inspection when the private key used a hardware security module (HSM).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170314</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where PAN-DB URL cloud updates failed because a process
+          (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >devsrvr</a
+          >) did not fetch serial numbers, which prevented the PAN_DB URL cloud
+          from connecting after first deployment.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-170174</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a CN-NGFW pod repeatedly restarted due to eth0
+          being unavailable when kubelet ran network checks on eth0. The
+          following error displayed in the dataplane node
+          <span class="ph systemoutput">journalctl</span> logs: f<span
+            class="ph systemoutput"
+            >ailed to read pod IP from plugin/docker: networkPlugin cni failed
+            on the status hook for pod "pan-ngfw-dep-&lt;&gt;_kube-system":
+            unexpected address output</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-169064</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the management CPU remained at 100% due to a
+          large number of configured User-ID agents.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-168646</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Elasticsearch didn't start up in a new Log
+          Collector deployment or downgrade because the Log Collector could not
+          register the service.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-168920</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where
+          QoS didn’t honor the guaranteed bandwidth for classes set to a
+          Priority of real-time.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-168418</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when an MLAV URL with an exception list was
+          configured and forward proxy was enabled, a process (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >all_pktproc</a
+          >) repeatedly restarted, which resulted in the firewall rebooting.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-167989</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed a timing issue between downloading and installing threads that
+          occurred when Panorama pushed content updates and the firewall fetched
+          content updates simultaneously.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-166398</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-5450 firewalls only</tt>) Fixed an issue where,
+          when you configured path or latency monitoring on the
+          <span class="ph uicontrol">Health Monitor</span> tab in the packet
+          broker profile (<span class="ph menucascade"
+            ><span class="ph uicontrol">Objects</span
+            ><span class="ph uicontrol">Packet Broker</span></span
+          >), the path health monitor was disabled due to a configuration
+          synchronization issue after a reboot.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-165025</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when default interzone and intrazone Security
+          policy rules were overwritten, the rules did not display hit counts.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-164707 </b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-7000 Series firewalls only</tt>) Fixed an issue
+          where logs were not viewable via the web interface in the
+          <span class="ph uicontrol">Monitor</span> tab or via the CLI.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-164392</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an out-of-memory (OOM) condition occurred due to
+          a memory leak related to a process (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >logrcvr</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-163800</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an intermittent issue where the presence of an Anti-Spyware
+          profile in a Security policy rule that matched DNS traffic caused DNS
+          responses to be malformed in transit.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-162442</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue in HA active/active configurations where deleting an
+          interface not associated with a virtual router did not sync the
+          configuration change.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-158932</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an increase was observed on
+          <span class="ph systemoutput">spyware_state</span>, which caused
+          latency.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-158649</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where commits to the Prisma Access Remote networks from
+          Panorama were failing when the management server on the cloud firewall
+          failed to exit cleanly and reported the following error:
+          <span class="ph systemoutput"
+            >pan_check_cert_status(pan_crl_ocsp.c:284): sysd write failed
+            (TIMEOUT)</span
+          >
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-157715</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an intermittent issue where SMB file transfer operations failed
+          due to packet drops that were caused by the Content and Threat
+          Detection (CTD) queue filling up quickly. This fix introduces a new
+          CLI command which, when enabled, prevent these failures:
+          <span class="ph systemoutput"
+            >set system setting ctd nonblocking-pattern-match-qsizecheck
+            [enable|disable]</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-156388</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a process (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >) stopped responding while attempting to remove all HIP reports on
+          the disk.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-154053</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when two or more PA-5450 fan assemblies failed,
+          the firewall shut down without providing a console or CLI error
+          message about the fan failure.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
