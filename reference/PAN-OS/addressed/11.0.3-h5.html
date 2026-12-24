@@ -1,0 +1,327 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-242561</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where GlobalProtect tunnels disconnected shortly after
+          being established when SSL was used as the transfer protocol.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-241772</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when TLSv1.3 was used, an incorrect error
+          message <span class="ph systemoutput">invalid padding</span> was
+          displayed instead of the expected error message
+          <span class="ph systemoutput">Invalid server certificate</span>.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-240786</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on firewalls in HA configurations where VXLAN sessions
+          were allocated, but not installed or freed, which resulted in a
+          constant high session table usage that was not synced between the
+          firewalls. This resulted in a session count mismatch.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-240487</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where fan speed increased significantly after upgrading
+          the firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-240197</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where configuration changes made in Panorama and pushed
+          to the firewall were not reflected on the firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-238996</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where commits did not complete and remained in a
+          pending state due to a race condition. With this fix, the commit will
+          fail after 60 seconds and not remain in a pending state.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-238769</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">VM-Series firewalls in FIPS-CC mode only</tt>)
+          Fixed an issue where upgrading Panorama caused all locally created
+          Security policy rule actions to Deny.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-236120</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the /opt/panlogs partition reached capacity due
+          to the logdb-quota for the User-ID log folder not being matched.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-234929</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where tabs in the
+          <span class="ph uicontrol">ACC</span> such as
+          <span class="ph uicontrol">Network Activity</span>
+          <span class="ph uicontrol">Threat Activity</span> and
+          <span class="ph uicontrol">Blocked Activity</span> did not display
+          data when you applied a <span class="ph uicontrol">Time</span> filter
+          of <span class="ph uicontrol">Last 15 Minutes</span>,
+          <span class="ph uicontrol">Last Hour</span>,
+          <span class="ph uicontrol">Last 6 Hours</span>, or
+          <span class="ph uicontrol">Last 12 Hours</span>, and the data that was
+          displayed with the
+          <span class="ph uicontrol">Last 24 Hours filter</span> was not
+          accurate. Reports that were run against summary logs also did not
+          display accurate results.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-232800</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where critical disk usage for /opt/pancfg increased
+          continuously and the system logs displayed the following message:
+          <span class="ph systemoutput"
+            >Disk usage for /opt/pancfg exceeds limit, &lt;value&gt; percent in
+            use</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-231802</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where an Advanced Routing BGP session flapped with
+          commits when BGP peer authentication was enabled.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-230746</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on the web interface where device groups with a large
+          number of managed firewalls displayed the
+          <span class="ph uicontrol">Policy</span> page more slowly than
+          expected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-229691</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where configuration lock timeout errors
+          were observed during normal operational commands by increasing thread
+          stack size on Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-228515</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Elasticsearch cluster health status displayed
+          as yellow or red due to Elasticsearch SSH tunnel flaps.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-228187</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the management server restarted due to the
+          virtual memory exceeding the limit.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-227397</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where selective pushes on Panorama removed a previously
+          pushed configuration from the firewalls.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-227368</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the GlobalProtect app was unable to connect to a
+          portal or gateway and GlobalProtect Clientless VPN users were unable
+          to access applications if authentication took more than 20 seconds.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-223798</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on the firewall where, when Advanced Routing was
+          enabled, PIM join messages were not sent to the RN due to a missing
+          OIF.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-223259</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where selective pushes failed with the error message
+          <span class="ph systemoutput"
+            >Failed to generate selective push configuration. Unable to retrieve
+            last in-sync configuration for the device, either a push was never
+            done or version is too old. Please try a full push</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-220907</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">VM-Series firewalls only</tt>) Fixed an issue where
+          large packets were dropped from the dataplane to the management plane,
+          which caused OSPF neighborship to fail.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-220659</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on the firewall where scheduled Antivirus updates
+          failed when external dynamic lists were configured on the firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-218928</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >reportd</a
+          >
+          process stopped responding after querying logs or generating ACC
+          reports with some filters.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

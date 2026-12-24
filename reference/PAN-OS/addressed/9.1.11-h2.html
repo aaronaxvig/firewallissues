@@ -1,0 +1,192 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-178814</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where autocommits failed when upgrading from a PAN-OS
+          8.1 release to a PAN-OS 9.1 release due to large configurations with a
+          high number of policies with reference to IP addresses.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176661</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue in Simple Certificate Enrollment Protocol (SCEP) (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2021-3060"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2021-3060</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176655 and PAN-158334</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address an OS command injection vulnerability in the
+          PAN-OS CLI that enabled an authenticated administrator with access to
+          the CLI to execute arbitrary OS commands to escalate privileges (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2021-3061"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2021-3061</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176653</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address an OS command injection vulnerability in the
+          PAN-OS web interface that enabled an authenticated administrator with
+          permissions to use XML API to execute arbitrary OS commands to
+          escalate privileges (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2021-3058"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2021-3058</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176618</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address an OS command injection vulnerability in
+          PAN-OS that existed when performing dynamic updates (<a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2021-3059"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2021-3059</a
+          >).
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176461</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where a process (<a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >mdb</a
+          >) stopped responding after downgrading from a PAN-OS 9.1 release to
+          an earlier release due to discrepancies in the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >mongodb</a
+          >
+          process version.
+        </div>
+        <div class="note" data-label="NOTE">
+          <!-- FM Dita Overlay for Notes Component-->
+          <div>
+            <div style="display: inline">
+              To utilize this fix, first install a PAN-OS 9.0 release on the web
+              interface, and then, prior to reboot, run the following CLI
+              command:
+              <span class="ph userinput">debug mongo clear instance mdb</span>.
+              Running this command removes any historical operational data (such
+              as rule hit counts, monitoring data, and so on) collected on
+              Panorama.
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-176131</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Simple Network Management Protocol (SNMP)
+          object identifier (OID) for
+          <span class="ph systemoutput">panSessionCps</span> did not show the
+          correct session count.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-169173</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, if you continuously performed partial commits of
+          a configuration with a high number of Dynamic Address Groups, Panorama
+          became unresponsive and commits were slower than expected.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

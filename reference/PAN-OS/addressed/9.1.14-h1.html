@@ -1,0 +1,98 @@
+<table class="table colsep rowsep">
+  <!--cq:include script="../../common/tablestack.jsp" /-->
+
+  <colgroup>
+    <col style="width: 25%" />
+    <col style="width: 75%" />
+  </colgroup>
+  <thead class="thead">
+    <tr class="row rowsep">
+      <th class="entry">
+        <div class="p"><b class="ph b">Issue ID</b></div>
+      </th>
+      <th class="entry">
+        <div class="p"><b class="ph b">Description</b></div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody class="tbody">
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-194395</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall dropped all decrypted outbound (SSL
+          Forward Proxy) HTTP/2 traffic and cleartext HTTP/2 traffic after an
+          upgrade to PAN-OS 9.1.14, which caused websites that used HTTP/2 to
+          become inaccessible.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-191463</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall did not handle packets at Fastpath
+          when the interface pointer was null.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-188036</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SIP TCP sequence numbers were calculated
+          incorrectly when SIP cleartext proxy was disabled.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-182244</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where Session Initiation Protocol (SIP) REGISTER
+          packets did not get transmitted when application-level gateway (ALG)
+          and SIP Proxy were enabled, which caused a SIP-registration issue in
+          environments where TCP retransmission occurred.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-174347</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where sequence numbers were calculated incorrectly for
+          traffic that was subject to SIP ALG when SIP TCP Clear Text Proxy was
+          disabled.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-89479</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue in SIP over TCP and HTTP header insertion features
+          where PAN-OS built-in clear text proxy inserted extra data into the
+          TCP stream when the initial data packets were received out of order.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
