@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -19,7 +19,180 @@
   <tbody class="tbody">
     <tr class="row">
       <td class="entry">
+        <div class="p"><b class="ph b">PAN-317755</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-10-known-and-addressed-issues/pan-os-11-1-10-h28-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.10-h28 Addressed Issues</a
+          >
+          and
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-13-known-and-addressed-issues/pan-os-11-1-13-h8-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.13-h8 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A selective push from Panorama to managed firewalls fail when plugin
+          configurations reference certain Panorama settings, such as
+          log-collector groups or access domains.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Perform a full push instead of a
+          selective push as a temporary measure. Note that selective push
+          attempts will continue to fail until you upgrade to the release that
+          includes the fix.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314624</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.16 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts when you attempt to dump the Host Information Profile
+          (HIP) database using the
+          <span class="ph codeph">debug user-id dump hip-profile-database</span>
+          command. This occurs while the firewall is actively processing HIP
+          reports, such as logouts or updates. The command initially hangs and
+          times out before the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div dir="ltr" class="p"><b class="ph b">PAN-312618</b></div>
+        <div dir="ltr" class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-14-known-and-addressed-issues/pan-os-11-1-14-addressed-issues"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            ><span class="ph u">PAN-OS 11.1.14 Addressed Issues</span></a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div dir="ltr" class="p">
+          (<tt class="ph tt">PA-3420, PA-3430, and PA-3440 firewalls only</tt>)
+          The firewall is unable to activate GlobalProtect client software and
+          the activation job fails. The
+          <span class="ph codeph"><b class="ph b">configd.log</b></span>
+          displays
+          <span class="ph codeph"><b class="ph b">SW LIMIT</b></span> errors,
+          including
+          <span class="ph codeph"
+            ><b class="ph b"
+              >SW LIMIT: max-profiles curr=&lt;num&gt; old=&lt;num&gt; and SW
+              LIMIT: curr_policy_rules=&lt;num&gt; old_max_count=&lt;num&gt;</b
+            ></span
+          >. These errors occur because upgrade and downgrade checks for the
+          maximum number of security profiles, security policies, and UIA/TSA
+          agent configurations are incorrectly triggered during GlobalProtect
+          client software activation instead of only during PAN-OS upgrades or
+          downgrades.
+        </div>
+        <div dir="ltr" class="p">
+          <b class="ph b">Workaround:</b>
+          <ol id="panos-known-issues-11.1.6_ol-p22_cyh_wjc" class="ol">
+            <li class="li">
+              Reduce the number of configured security profiles below the
+              previous software limit.
+            </li>
+            <li class="li">Activate the GlobalProtect client software.</li>
+            <li class="li">
+              Reconfigure the security profiles to the desired count.
+            </li>
+          </ol>
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
         <div class="p"><b class="ph b">PAN-308564</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-14-known-and-addressed-issues/pan-os-11-1-14-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.14 Addressed Issues</a
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -260,6 +433,19 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-304576</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-14-known-and-addressed-issues/pan-os-11-1-14-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.14 Addressed Issues</a
+          >.
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -272,6 +458,34 @@
             >set deviceconfig setting http2 server-push no</span
           >
           CLI command.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303663</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-14-known-and-addressed-issues/pan-os-11-1-14-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.14 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          After upgrading to an affected release, SNMP monitoring systems such
+          as SolarWinds may report 100% usage for hardware packet buffers on
+          PA-3400 Series and PA-5450 firewalls, even when the firewall is idle
+          and packet buffer utilization is normal. The packet buffer utilization
+          oid is fixed to not show incorrect values.
         </div>
       </td>
     </tr>
@@ -302,6 +516,44 @@
         generation. Once a task is complete, the process fails to release this
         memory for reuse, leading to continuous accumulation and eventual memory
         exhaustion on the Panorama device.
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-302196</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-14-known-and-addressed-issues/pan-os-11-1-14-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.14 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Multiple <i class="ph i">all_task</i> dataplane processes stopped in
+          rapid succession, causing high availability (HA) state transition and
+          failover, dataplane exit, and a full system reboot when Advanced
+          Threat Prevention
+          <span class="ph uicontrol"
+            >Device &gt; Setup &gt; Content-ID &gt; Threat Prevention Inline
+            Cloud Analysis &gt; Allow on Max Latency</span
+          >
+          is disabled.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Disable Advanced Threat Prevention by
+          de-selecting
+          <span class="ph uicontrol">Enable cloud inline analysis</span> in your
+          Vulnerability Protection and Anti-spyware security profiles.
+        </div>
       </td>
     </tr>
 
@@ -425,6 +677,21 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-292202</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-11-known-and-addressed-issues/pan-os-11-1-11-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 11.1.11 Addressed Issues</a
+            ></tt
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -563,6 +830,19 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-289383</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-14-known-and-addressed-issues/pan-os-11-1-14-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.14 Addressed Issues</a
+          >.
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -685,6 +965,19 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-286848</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-11-known-and-addressed-issues/pan-os-11-1-11-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.11 Addressed Issues</a
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -829,6 +1122,19 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-285894</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-11-known-and-addressed-issues/pan-os-11-1-11-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.11 Addressed Issues</a
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -1358,6 +1664,19 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-275047</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-11-known-and-addressed-issues/pan-os-11-1-11-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.11 Addressed Issues</a
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -1543,6 +1862,19 @@
     <tr class="row rowsep">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-253963</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-11-known-and-addressed-issues/pan-os-11-1-11-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.11 Addressed Issues</a
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -1902,7 +2234,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs sql"> <span class="hljs-keyword">show</span> panorama-<span class="hljs-keyword">status</span></span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -1918,7 +2250,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs nginx"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

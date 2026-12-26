@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -254,6 +254,23 @@
         <div class="p">
           Fixed an issue where device telemetry intermittently failed to send
           files, which resulted in critical alerts in system files.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-321573</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">HA Active-Active firewalls only</tt>) Fixed an
+          issue where High Availability (HA) session synchronization did not
+          occur between the active primary and secondary firewalls, which
+          prevented sessions from properly synchronizing across the HA pair.
+          This occurred after a firewall upgrade. With this fix, HA session
+          synchronization between the active primary and secondary firewalls was
+          restored.
         </div>
       </td>
     </tr>
@@ -621,6 +638,32 @@
           >
           process stopped responding after pushing configuration changes from
           Panorama to the firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314624</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process became unresponsive and restarted when attempting to dump the
+          Host Information Profile (HIP) database via CLI while the system was
+          actively processing HIP reports. This was caused by a lock contention.
+          With this fix, the process now operates as expected under these
+          conditions.
         </div>
       </td>
     </tr>

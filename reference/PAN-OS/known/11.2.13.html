@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -106,6 +106,69 @@
 
     <tr class="row">
       <td class="entry">
+        <div class="p"><b class="ph b">PAN-342422</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-13-known-and-addressed-issues/pan-os-11-2-13-h6-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 11.2.13-h6 Addressed Issues</a
+            ></tt
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The SNMP daemon (snmpd) fails to start, and SNMP polling stops
+          working, when an SNMP text field (such as the SNMP
+          <span class="ph uicontrol">Location</span> or
+          <span class="ph uicontrol">Contact</span>) contains a non-ASCII
+          character, such as an en dash (–), and the configuration is committed.
+          The failure persists across reboots and process restarts.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround</b>: Replace any non-ASCII characters in
+          the SNMP fields with standard ASCII characters (for example, replace
+          an en dash with a hyphen), and then commit the configuration.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-326677</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-15-known-and-addressed-issues/pan-os-11-2-15-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.2.15 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Panorama can report a selective commit and push to a managed firewall
+          as successful even when a rename operation in the push does not apply.
+          As a result, the push can unintentionally delete configurations on the
+          firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
         <div class="p"><b class="ph b">PAN-317755</b></div>
       </td>
       <td class="entry relcol">
@@ -119,6 +182,59 @@
           selective push as a temporary measure. Note that selective push
           attempts will continue to fail until you upgrade to the release that
           includes the fix.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314624</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts when you attempt to dump the Host Information Profile
+          (HIP) database using the
+          <span class="ph userinput"
+            >debug user-id dump hip-profile-database</span
+          >
+          command. This occurs while the firewall is actively processing HIP
+          reports, such as logouts or updates. The command initially hangs and
+          times out before the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts.
         </div>
       </td>
     </tr>
@@ -473,7 +589,6 @@
             data-format="html"
             data-type=""
             target="_blank"
-            rel="nofollow"
             >compatibility matrix</a
           >.
         </div>
@@ -684,7 +799,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin&gt;</span><span class="ph userinput hljs language-nginx" data-highlighted="yes"> <span class="hljs-attribute">show</span> panorama-status</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -700,7 +815,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin&gt;</span><span class="ph userinput hljs language-nginx" data-highlighted="yes"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

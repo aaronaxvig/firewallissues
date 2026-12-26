@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -132,6 +132,24 @@
             ><span class="ph uicontrol">View</span></span
           >) does not accurately reflect the current status of connected
           WildFire appliances.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-331617</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When decryption is enabled and custom URL categories are used, traffic
+          is matched to an incorrect security policy (or other policy type)
+          because the session URL category resolves to "any" plus custom
+          categories only, with no predefined categories. For example, users who
+          access a site such as facebook.com may be blocked by a policy intended
+          for other sites, even though the URL Filtering profile is configured
+          to display a <span class="ph uicontrol">Continue</span> page for the
+          site's category.
         </div>
       </td>
     </tr>
@@ -957,7 +975,7 @@
           <pre
             class="pre codeblock"
             data-label="PRE CODEBLOCK"
-          ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin</span><span class="ph userinput hljs language-apache" data-highlighted="yes"><span class="hljs-attribute">debug</span> elasticsearch es-restart <span class="hljs-literal">all</span></span></div></pre>
+          ><div style="display: inline;"><span class="ph systemoutput">admin</span><span class="ph userinput">debug elasticsearch es-restart all</span></div></pre>
         </div>
       </td>
     </tr>
@@ -1320,7 +1338,7 @@
             <pre
               class="pre codeblock"
               data-label="PRE CODEBLOCK"
-            ><div style="display: inline;"><span class="ph userinput hljs language-nginx" data-highlighted="yes"><span class="hljs-attribute">debug</span> software restart process log-receiver</span></div></pre>
+            ><div style="display: inline;"><span class="ph userinput">debug software restart process log-receiver</span></div></pre>
           </div>
         </div>
       </td>
@@ -1680,7 +1698,7 @@
                 <pre
                   class="pre codeblock"
                   data-label="PRE CODEBLOCK"
-                ><div style="display: inline;"><span class="ph systemoutput hljs language-coffeescript" data-highlighted="yes">admin<span class="hljs-comment">#</span></span><span class="ph userinput hljs language-bash" data-highlighted="yes"> <span class="hljs-built_in">set</span> profiles url-filtering &lt;url_filtering_profile_name&gt; mlav-category-exception</span></div></pre>
+                ><div style="display: inline;"><span class="ph systemoutput">admin#</span><span class="ph userinput"> set profiles url-filtering &lt;url_filtering_profile_name&gt; mlav-category-exception</span></div></pre>
               </div>
             </div>
           </li>
@@ -1693,7 +1711,7 @@
                 <pre
                   class="pre codeblock"
                   data-label="PRE CODEBLOCK"
-                ><div style="display: inline;"><span class="ph systemoutput hljs language-coffeescript" data-highlighted="yes">admin<span class="hljs-comment">#</span></span><span class="ph userinput hljs language-bash" data-highlighted="yes"> <span class="hljs-built_in">set</span> profiles url-filtering &lt;url_filtering_profile_name&gt; mlav-engine-urlbased-enabled</span></div></pre>
+                ><div style="display: inline;"><span class="ph systemoutput">admin#</span><span class="ph userinput"> set profiles url-filtering &lt;url_filtering_profile_name&gt; mlav-engine-urlbased-enabled</span></div></pre>
               </div>
             </div>
           </li>

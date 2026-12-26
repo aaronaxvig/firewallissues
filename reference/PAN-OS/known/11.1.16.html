@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -19,28 +19,91 @@
   <tbody class="tbody">
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-303959</b></div>
+        <div class="p"><b class="ph b">PAN-342422</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-h6-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 11.1.16-h6 Addressed Issues</a
+            ></tt
+          >.
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
-          Traffic that is incorrectly identified as unknown-tcp/unknown-udp
-          eventually drops due to an App-ID resource limitation issue.
+          The SNMP daemon (snmpd) fails to start, and SNMP polling stops
+          working, when an SNMP text field (such as the SNMP
+          <span class="ph uicontrol">Location</span> or
+          <span class="ph uicontrol">Contact</span>) contains a non-ASCII
+          character, such as an en dash (–), and the configuration is committed.
+          The failure persists across reboots and process restarts.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround</b>: Replace any non-ASCII characters in
+          the SNMP fields with standard ASCII characters (for example, replace
+          an en dash with a hyphen), and then commit the configuration.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry"><b class="ph b">PAN-334616</b></td>
+      <td class="entry relcol">
+        (Panorama appliances only) An issue exists where administrators cannot
+        add the second RAID mirror disks (A2 and B2) to their respective RAID
+        arrays. Although the system detects the drives, attempts to add them
+        using the request system raid add command, including with the force
+        option, fail with a timeout and partition initialization errors. As a
+        result, the disks are not added to the RAID arrays, no rebuild is
+        initiated, and both RAID arrays remain in a degraded state with only one
+        active member each.
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry"><b class="ph b">PAN-331617</b></td>
+      <td class="entry relcol">
+        <div class="p">
+          When users attempt to access social networking websites, such as
+          facebook.com, using Chrome or Edge browsers, access is unexpectedly
+          blocked. Although the URL Filtering profile is configured to display a
+          "Continue" page for the Social Networking category, the traffic
+          incorrectly matches a different security policy, such as one intended
+          to block Google Docs-related sites. Access to these sites functions as
+          expected when using Firefox, where the traffic correctly matches the
+          intended security policy and displays the "Continue" page.
         </div>
       </td>
     </tr>
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-292202</b></div>
+        <div class="p"><b class="ph b">PAN-314499</b></div>
       </td>
       <td class="entry relcol">
         <div class="p">
-          The system logs repeatedly displayed the alert
-          <span class="ph systemoutput"
-            >Clearing snmpd.log due to log overflow</span
-          >
-          due to the SNMP counters rolling over. This is a benign message and
-          does not impact device functionality.
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303959</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Traffic that is incorrectly identified as unknown-tcp/unknown-udp
+          eventually drops due to an App-ID resource limitation issue.
         </div>
       </td>
     </tr>
@@ -67,46 +130,12 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-286848</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          ECMP incorrectly balances sessions across links based on the
-          configured metric, which leads to an imbalance in traffic distribution
-          and results in traffic assignment shifting disproportionately to
-          routes with lower metrics.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-286496</b></div>
       </td>
       <td class="entry relcol">
         <div class="p">
           (<tt class="ph tt">NGFW Clusters</tt>) URL-continue and override
           continue selections will function like a general URL-block action.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-285894</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          If the Preserve Pre-NAT feature is enabled, dataplane crashes may
-          occur, which could result in firewall reboots.
-        </div>
-        <div class="p">
-          <b class="ph b">Workaround:</b> Disable the Preserve Pre-NAT feature
-          using the
-          <span class="ph userinput"
-            >set deviceconfig setting preserve-prenat-feature no</span
-          >
-          CLI command.
         </div>
       </td>
     </tr>
@@ -147,21 +176,6 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-275047</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          (<tt class="ph tt">VM-Series firewalls only</tt>) After an upgrade,
-          the firewall is unable to send logs to the Strata Logging Service
-          (SLS) when using a specific proxy server, and the SSL connection
-          status displays as failed when attempting to forward logs through the
-          web proxy.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-262556</b></div>
       </td>
       <td class="entry relcol">
@@ -196,18 +210,6 @@
         <div class="p">
           In the event of an HSCI flap on an NGFW cluster node, traffic
           reconvergence takes three to four seconds.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row rowsep">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-253963</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          The auto commit job may take longer than expected to complete when the
-          Panorama management server is in Panorama or Log Collector mode.
         </div>
       </td>
     </tr>
@@ -459,7 +461,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin&gt;</span><span class="ph userinput hljs language-nginx" data-highlighted="yes"> <span class="hljs-attribute">show</span> panorama-status</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -475,7 +477,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin&gt;</span><span class="ph userinput hljs language-nginx" data-highlighted="yes"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

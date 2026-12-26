@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -17,6 +17,45 @@
   </thead>
 
   <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address
+          <a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2026-0266"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2026-0266</a
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-317598</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Firewalls in active/active HA configurations only</tt
+          >) Fixed an issue where NAT failures occurred due to the IP pool not
+          releasing unused resources in the Active Secondary firewall. This
+          occurred because the secondary firewall attempts to release a
+          Persistent DIPP NATed port that was originally allocated by the NAT
+          policy from first firewall, leading to a ownership mismatch during the
+          session teardown process.
+        </div>
+      </td>
+    </tr>
+
     <tr class="row rowsep">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-317215</b></div>
@@ -283,8 +322,7 @@
       </td>
       <td class="entry relcol">
         <div class="p">
-          (<tt class="ph tt">Firewalls in HA conditions only</tt>) Fixed an
-          issue where a memory leak occurred related to the
+          Fixed an issue where a memory leak occurred related to the
           <a
             class="term"
             href="#"
@@ -295,9 +333,8 @@
             target="_self"
             >ospfd</a
           >
-          process, which caused RAM usage to continuously increase on active
-          devices in an HA cluster until the device stopped responding, even
-          after an HA failover.
+          process, which caused RAM usage to continuously increase until the
+          device stopped responding.
         </div>
       </td>
     </tr>
@@ -430,21 +467,6 @@
           Filter with Generative AI tags, the web interface did not retain
           application exclusions that were added across multiple pages until you
           clicked <span class="ph uicontrol">OK</span>.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row rowsep">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-310476</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          (<tt class="ph tt"
-            >Firewalls in active/passive HA configurations only</tt
-          >) Fixed an issue where CPLD did not power cycle the firewall after
-          internal packet path monitoring failures occurred, and both firewalls
-          instead became simultaneously non-functional after a reboot.
         </div>
       </td>
     </tr>
@@ -737,6 +759,25 @@
         <div class="p">
           Fixed an issue on Prisma Access Remote Network firewalls where high
           CPU utilization caused slowness and command timeouts.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-308564</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where packets were dropped on SD-WAN interfaces when a
+          proxy was enabled due to an MTU inconsistency where the firewall
+          failed to rewrite the maximum segment size in SYN/ACK packets based on
+          the SD-WAN virtual interface MTU.
+        </div>
+        <div class="p">
+          <b class="ph b">Note</b>: This fix does not apply when the traffic
+          egress interface is SD-WAN Direct Internet Access (DIA) interface and
+          proxy is enabled.
         </div>
       </td>
     </tr>
@@ -3769,18 +3810,6 @@
 
     <tr class="row rowsep">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-292752</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          Fixed an issue where a command injection vulnerability occurred due to
-          improper input sanitization.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row rowsep">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-292580</b></div>
       </td>
       <td class="entry relcol">
@@ -4992,6 +5021,20 @@
           <span class="ph uicontrol">Data Services</span> was in a Service route
           configuration was configured with the
           <span class="ph uicontrol">MGMT</span> interface.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-273158</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-7000 Series firewalls only</tt>) Fixed an issue
+          where an incorrect ASIC configuration caused silent packet drops or
+          application slowness when receiving a mix of jumbo and non-jumbo
+          packets.
         </div>
       </td>
     </tr>
