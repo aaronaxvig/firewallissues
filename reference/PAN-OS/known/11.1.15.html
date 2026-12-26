@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -39,6 +39,19 @@
           A selective push from Panorama to managed firewalls fail when plugin
           configurations reference certain Panorama settings, such as
           log-collector groups or access domains.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
         </div>
       </td>
     </tr>
@@ -108,22 +121,6 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-292202</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          The system logs repeatedly displayed the alert
-          <span class="ph systemoutput"
-            >Clearing snmpd.log due to log overflow</span
-          >
-          due to the SNMP counters rolling over. This is a benign message and
-          does not impact device functionality.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-289432 </b></div>
       </td>
       <td class="entry relcol">
@@ -144,46 +141,12 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-286848</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          ECMP incorrectly balances sessions across links based on the
-          configured metric, which leads to an imbalance in traffic distribution
-          and results in traffic assignment shifting disproportionately to
-          routes with lower metrics.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-286496</b></div>
       </td>
       <td class="entry relcol">
         <div class="p">
           (<tt class="ph tt">NGFW Clusters</tt>) URL-continue and override
           continue selections will function like a general URL-block action.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-285894</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          If the Preserve Pre-NAT feature is enabled, dataplane crashes may
-          occur, which could result in firewall reboots.
-        </div>
-        <div class="p">
-          <b class="ph b">Workaround:</b> Disable the Preserve Pre-NAT feature
-          using the
-          <span class="ph userinput"
-            >set deviceconfig setting preserve-prenat-feature no</span
-          >
-          CLI command.
         </div>
       </td>
     </tr>
@@ -224,21 +187,6 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-275047</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          (<tt class="ph tt">VM-Series firewalls only</tt>) After an upgrade,
-          the firewall is unable to send logs to the Strata Logging Service
-          (SLS) when using a specific proxy server, and the SSL connection
-          status displays as failed when attempting to forward logs through the
-          web proxy.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-262556</b></div>
       </td>
       <td class="entry relcol">
@@ -273,18 +221,6 @@
         <div class="p">
           In the event of an HSCI flap on an NGFW cluster node, traffic
           reconvergence takes three to four seconds.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row rowsep">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-253963</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          The auto commit job may take longer than expected to complete when the
-          Panorama management server is in Panorama or Log Collector mode.
         </div>
       </td>
     </tr>
@@ -536,7 +472,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin&gt;</span><span class="ph userinput hljs language-nginx" data-highlighted="yes"> <span class="hljs-attribute">show</span> panorama-status</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -552,7 +488,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs language-undefined" data-highlighted="yes">admin&gt;</span><span class="ph userinput hljs language-nginx" data-highlighted="yes"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

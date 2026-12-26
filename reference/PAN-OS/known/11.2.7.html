@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -17,6 +17,116 @@
   </thead>
 
   <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-326677</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-15-known-and-addressed-issues/pan-os-11-2-15-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.2.15 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Panorama can report a selective commit and push to a managed firewall
+          as successful even when a rename operation in the push does not apply.
+          As a result, the push can unintentionally delete configurations on the
+          firewall.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-325120</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue affects PAN-OS 11.2.7-h12, 11.2.7-h13, and
+            11.2.7-h14</tt
+          >
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div dir="ltr" class="p">
+          On PA-415, PA-415-5G, PA-445, PA-455, and PA-455-5G platforms, certain
+          PAN-OS versions may cause intermittent connectivity issues on Eth1/1
+          SFP/RJ45 data port. Additionally, devices onboarded or managed via
+          Eth1/1 lose call-home connectivity post-upgrade. The dedicated
+          management port SFP or RJ45 are not affected.
+        </div>
+        <b class="ph b">Workaround</b>: Move the Eth1/1 connection to any other
+        dataport (Eth1/2 to 1/9). Devices managed via Eth1/1 require an on-site
+        administrator to manually move the connection from Eth1/1 to the
+        dedicated management port. Devices managed via Eth1/1 require an on-site
+        administrator to manually move the connection from Eth1/1 to the
+        dedicated management port.
+        <div dir="ltr" class="p">
+          On the following platforms, PoE ports will not supply power. Ethernet
+          traffic on PoE ports continues to function for devices that do not
+          require inline power.
+        </div>
+        <ul id="panos-known-issues-11.2.7_ul-nhq_f3r_gjc" class="ul">
+          <li dir="ltr" class="li">
+            <div dir="ltr" class="p">
+              Affected PoE ports on PA-415, PA-415-5G, PA-445: Eth1/6–Eth1/9
+            </div>
+          </li>
+          <li dir="ltr" class="li">
+            <div dir="ltr" class="p">
+              Affected PoE ports on PA-455, PA-455-5G: Eth1/5–Eth1/8
+            </div>
+          </li>
+        </ul>
+        <b class="ph b">Workaround</b>: If power is needed from impacted PoE
+        ports, downgrade to an unaffected PAN-OS version. See the
+        <a
+          class="xref"
+          href="http://security.paloaltonetworks.com"
+          title=""
+          data-scope="external"
+          data-format="html"
+          data-type=""
+          target="_blank"
+          >May Security Advisory</a
+        >
+        for additional mitigations.
+        <div class="p"><b class="ph b">All Affected PAN-OS Versions: </b></div>
+        <ul id="panos-known-issues-11.2.7_ul-n5c_kjr_gjc" class="ul">
+          <li class="li">
+            <div class="p">
+              <b class="ph b">11.1: </b>11.1.10-h23, 11.1.10-h24, 11.1.10-h25,
+              11.1.13-h4, 11.1.13-h5, 11.1.14
+            </div>
+          </li>
+          <li class="li">
+            <b class="ph b">11.2: </b>11.2.7-h12, 11.2.7-h13, 11.2.7-h14,
+            11.2.10-h5, 11.2.10-h6, 11.2.10-h7, 11.2.11
+          </li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
+        </div>
+      </td>
+    </tr>
+
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-308564</b></div>
@@ -201,6 +311,36 @@
         <div class="p">
           Traffic that is incorrectly identified as unknown-tcp/unknown-udp
           eventually drops due to an App-ID resource limitation issue.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303663</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-11-known-and-addressed-issues/pan-os-11-2-11-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 11.2.11 Addressed Issues</a
+            ></tt
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          After upgrading to an affected release, SNMP monitoring systems such
+          as SolarWinds may report 100% usage for hardware packet buffers on
+          PA-3400 Series and PA-5450 firewalls, even when the firewall is idle
+          and packet buffer utilization is normal. The packet buffer utilization
+          oid is fixed to not show incorrect values.
         </div>
       </td>
     </tr>
@@ -1284,32 +1424,6 @@
       </td>
     </tr>
 
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-254236</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          TLSv1.3 hybridized Kyber support in the latest versions of Chrome and
-          Edge browsers results in dropped Client Hello packets when SSL/TLS
-          handshake inspection is enabled.
-        </div>
-        <div class="p">
-          <b class="ph b">Workaround:</b> Disable
-          <a
-            class="xref"
-            href="https://docs.paloaltonetworks.com/advanced-url-filtering/administration/url-filtering-features/inspect-ssl-tls-handshakes"
-            title=""
-            data-scope="external"
-            data-format="html"
-            data-type=""
-            target="_blank"
-            >SSL/TLS handshake inspection</a
-          >.
-        </div>
-      </td>
-    </tr>
-
     <tr class="row rowsep">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-254108</b></div>
@@ -1419,6 +1533,19 @@
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-247728</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-1-known-and-addressed-issues/pan-os-11-2-1-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.2.1 Addressed Issues</a
+          >
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
@@ -1453,7 +1580,6 @@
             data-format="html"
             data-type=""
             target="_blank"
-            rel="nofollow"
             >compatibility matrix</a
           >.
         </div>
@@ -1664,7 +1790,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs sql"> <span class="hljs-keyword">show</span> panorama-<span class="hljs-keyword">status</span></span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -1680,7 +1806,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs nginx"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

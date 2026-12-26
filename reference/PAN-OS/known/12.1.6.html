@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -19,25 +19,123 @@
   <tbody class="tbody">
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-313779</b></div>
+        <div class="p"><b class="ph b">PAN-330836</b></div>
       </td>
       <td class="entry relcol">
         <div class="p">
-          (<tt class="ph tt">PA-7500 series only</tt>) PA-7500 series firewalls
-          running PAN-OS 12.1.5 release do not support encryption on HA1 and
-          HA1-backup interfaces. As a result, attempting to execute the
-          <span class="ph codeph"
-            >request high-availability session-reestablish</span
-          >
-          command will fail with the following error.
+          (<tt class="ph tt"
+            >VM-Series software firewalls with 16 GB of memory and 16 vCPUs
+            only</tt
+          >) Starting in PAN-OS 12.1.5, memory usage increases to approximately
+          6 GB for firewalls running a maximum configuration, compared to
+          approximately 5 GB in PAN-OS 12.1.2. This increase eliminates the
+          available memory buffer, leaving no capacity to absorb additional
+          memory demand during peak load. The firewall may become unstable or
+          unresponsive under high-load conditions.
         </div>
         <div class="p">
-          <pre
-            id="panos-known-issues-12.1.6_screen-ilq_djv_h3c"
-            class="pre screen"
+          Firewalls operating with 12 dp cores, or processing more than 512K
+          sessions, are specifically at risk for memory issues. To ensure
+          continued stability for firewalls matching this criteria, Palo Alto
+          Networks recommends an increase of overall memory allocation by 2 GB.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">
+          <b class="ph b">PAN-317755</b
+          ><tt class="ph tt">This issue is now resolved. See</tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/ngfw/release-notes/12-1/pan-os-12-1-7-known-and-addressed-issues/pan-os-12-1-7-h1-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 12.1.7-h1 Addressed Issues</a
           >
-ERROR: Encryption is not enabled for HA</pre
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A selective push from Panorama to managed firewalls fail when plugin
+          configurations reference certain Panorama settings, such as
+          log-collector groups or access domains.
+        </div>
+        <div class="p">
+          <b class="ph b">Workaround:</b> Perform a full push instead of a
+          selective push as a temporary measure. Note that selective push
+          attempts will continue to fail until you upgrade to the release that
+          includes the fix.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314624</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See</tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/ngfw/release-notes/12-1/pan-os-12-1-7-known-and-addressed-issues/pan-os-12-1-7-h2-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 12.1.7-h2 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
           >
+          process restarts when you attempt to dump the Host Information Profile
+          (HIP) database using the
+          <span class="ph userinput"
+            >debug user-id dump hip-profile-database</span
+          >
+          command. This occurs while the firewall is actively processing HIP
+          reports, such as logouts or updates. The command initially hangs and
+          times out before the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
         </div>
       </td>
     </tr>

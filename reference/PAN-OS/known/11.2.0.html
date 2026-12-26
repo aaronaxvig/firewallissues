@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -17,6 +17,19 @@
   </thead>
 
   <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
+        </div>
+      </td>
+    </tr>
+
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-308507</b></div>
@@ -50,7 +63,7 @@
               target="_self"
               >PAN-OS 11.2.11 Addressed Issues</a
             ></tt
-          >
+          >.
         </div>
       </td>
       <td class="entry relcol">
@@ -61,6 +74,36 @@
           group associated with the multi-vsys device during this push may
           result in incomplete or inconsistent configurations across virtual
           systems.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303663</b></div>
+        <div class="p">
+          <tt class="ph tt"
+            >This issue is now resolved. See
+            <a
+              class="xref"
+              href="/content/techdocs/en_US/pan-os/11-2/pan-os-release-notes/pan-os-11-2-11-known-and-addressed-issues/pan-os-11-2-11-addressed-issues.html"
+              title=""
+              data-scope="local"
+              data-format="dita"
+              data-type=""
+              target="_self"
+              >PAN-OS 11.2.11 Addressed Issues</a
+            ></tt
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          After upgrading to an affected release, SNMP monitoring systems such
+          as SolarWinds may report 100% usage for hardware packet buffers on
+          PA-3400 Series and PA-5450 firewalls, even when the firewall is idle
+          and packet buffer utilization is normal. The packet buffer utilization
+          oid is fixed to not show incorrect values.
         </div>
       </td>
     </tr>
@@ -1093,7 +1136,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs sql"> <span class="hljs-keyword">show</span> panorama-<span class="hljs-keyword">status</span></span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -1109,7 +1152,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs nginx"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -278,6 +278,33 @@
 
     <tr class="row">
       <td class="entry">
+        <div class="p"><b class="ph b">PAN-315958</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-1410 firewalls only</tt>) Fixed an issue where
+          the SaaS Quality Profile HTTP/HTTPS monitoring feature failed to send
+          probes due to the firewall being unable to determine the correct
+          egress interface and source IP address for the monitoring probes.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-315912</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Maximum Segment Size (MSS) rewrite
+          functionality for packets ingressing through SD-WAN interfaces on
+          firewalls was not optimized.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
         <div class="p"><b class="ph b">PAN-314875</b></div>
       </td>
       <td class="entry relcol">
@@ -286,6 +313,22 @@
           firewall logs were not visible in the Strata Logging Service even
           though cloud logging was enabled and the firewall was successfully
           forwarding logs.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314712</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">PA-7500 Series firewalls only</tt>) Fixed an issue
+          where the source IP Dynamic Address Group mappings were intermittently
+          not displayed under <span class="ph uicontrol">Monitor</span> &gt;
+          <span class="ph uicontrol">Traffic logs</span>. This occurred even
+          when dynamic address groups were updated via XML API without an expiry
+          time and no unregister requests were observed.
         </div>
       </td>
     </tr>
@@ -301,6 +344,18 @@
           Application Filter or application details even though the tags were
           configured via CLI and successfully enforced traffic blocking policy
           rules.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314147</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SSL traffic was dropped on SD-WAN DIA interfaces
+          with member having different MTU.
         </div>
       </td>
     </tr>
@@ -349,6 +404,66 @@
 
     <tr class="row">
       <td class="entry">
+        <div class="p"><b class="ph b">PAN-311166</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall rebooted unexpectedly to the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >all_task_1</a
+          >
+          process repeatedly restarting.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-310851</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where firewalls experienced
+          <span class="ph systemoutput">snmpd</span> log flooding with messages
+          such as
+          <span class="ph systemoutput"
+            >update_ifTable_utilization_rates(pan_interfacecache.c:1720): Last
+            time is 0 for dedicated-ha2.</span
+          >, which caused the <span class="ph systemoutput">snmpd</span> log to
+          overflow and be cleared every five minutes. This occurred because the
+          <span class="ph systemoutput">snmpd</span> process attempted to
+          calculate interface utilization rates without first verifying if the
+          interface had valid
+          <span class="ph systemoutput">sysd</span> configuration data, as the
+          code incorrectly assumed all interfaces in the MIB would possess valid
+          <span class="ph systemoutput">sysd</span> data.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-310499</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where, while configuring an an Application
+          Filter with Generative AI tags, the web interface did not retain
+          application exclusions that were added across multiple pages until you
+          clicked <span class="ph uicontrol">OK</span>.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
         <div class="p"><b class="ph b">PAN-310472</b></div>
       </td>
       <td class="entry relcol">
@@ -357,6 +472,66 @@
           <span class="ph uicontrol">default information originate</span> and
           ABR in OSPF NSSA configurations were automatically enabled which
           resulted in unexpected configuration changes.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-310402</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where SNMP returned an incorrect down status for HSCI
+          and logging interfaces even when the interfaces were up, and counters
+          for the interfaces displayed only zero values.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-309927</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on Panorama where the
+          <span class="ph systemoutput">multi-clone</span> XML API operation
+          reported a successful configuration change even when the specific
+          device group did not exist.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-309306</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed a rare issue on Octeon Dataplane platforms where the firewall
+          experienced an unexpected dataplane restart due to a race condition
+          that occurred during session teardown for traffic undergoing
+          software-based Content Threat detection.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-308564</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where packets were dropped on SD-WAN interfaces when a
+          proxy was enabled due to an MTU inconsistency where the firewall
+          failed to rewrite the maximum segment size in SYN/ACK packets based on
+          the SD-WAN virtual interface MTU.
+        </div>
+        <div class="p">
+          <b class="ph b">Note</b>: This fix does not apply when the traffic
+          egress interface is&nbsp;SD-WAN Direct Internet Access (DIA) interface
+          and proxy is enabled.
         </div>
       </td>
     </tr>
@@ -398,6 +573,75 @@
       </td>
     </tr>
 
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-305188</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where TLS connections failed to establish in asymmetric
+          routing environments if the Client Hello was split into multiple
+          segments and arrived out of order.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303826</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where scheduled software upgrades from the Software
+          Change Management (SCM) server to the firewall failed with a timeout
+          error during download.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-303663</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue on the firewall where SolarWinds monitoring systems
+          reported 100% usage for Slot1 Data Processor-0 Hardware Packet Buffers
+          due to an inaccurate reported packet buffer.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-302703</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">Panorama virtual appliances only</tt>) Fixed an
+          issue where Panorama was inaccessible with the error message
+          <span class="ph systemoutput"
+            >Timed out while getting config lock</span
+          >.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-302387</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where on PA-7500 firewalls, SNMP incorrectly reported
+          the administrative and operational status of High Speed Chassis
+          Interconnect (HSCI) interfaces as down, even when the interfaces were
+          physically up. Additionally, interface counters for these interfaces
+          displayed all zeroes.
+        </div>
+      </td>
+    </tr>
+
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-295728</b></div>
@@ -426,6 +670,82 @@
 
     <tr class="row">
       <td class="entry">
+        <div class="p"><b class="ph b">PAN-294998</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the LogDB incorrectly reported that the database
+          quota for
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >extpcap</a
+          >
+          logs was reached.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-294434</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where memory leaks occurred. These leaks were caused by
+          two distinct scenarios: the failure to deallocate memory for a nodeset
+          when a new nodeset was assigned to the same variable, and the failure
+          to free a UUID hash table during error conditions.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-293644</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt">Firewalls in HA configurations only</tt>) Fixed an
+          issue where the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >configd</a
+          >
+          process stopped responding during an External Dynamic List (EDL)
+          refresh.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-285181</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the wifclient ran out of memory when Enhanced
+          Application Logging was enabled and a sudden traffic increase caused a
+          surge in EAL messages sent through WIF. To use this fix, run the CLI
+          command
+          <span class="ph systemoutput">debug iot eal memory-gc native</span>.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
         <div class="p"><b class="ph b">PAN-277629</b></div>
       </td>
       <td class="entry relcol">
@@ -433,6 +753,89 @@
           Fixed an issue where the firewall did not match the correct policy for
           SSL forward decrypted HTTP/2 traffic when upgrading from PAN-OS
           10.2.9-h1 to PAN-OS 11.2.3.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-271643</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where, when a commit job ID was higher than 65535, the
+          XML API truncated the ID to a 16-bit unsigned integer due to an
+          incorrect type case during printing, which resulted in an incorrect
+          job ID being reported compared to the CLI output for the same commit.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-264762</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the firewall showed the status of SFP+ interfaces
+          as not up, or up but not configured, when a PAN-SFP-PLUS-SR cable was
+          connected.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-264349</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Management Processor Card (MPC) on modular
+          firewalls became unresponsive when a disk drive entered a low-power
+          state and failed to wake up.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-248913</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where the Elasticsearch client certificate was not auto
+          renewed, which caused it to enter a Red state, and logs were not
+          displayed in Panorama.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-242952</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where high SSL traffic depleted flex memory, which
+          prevented the firewall from revalidating SSLVPN client CAs during
+          configuration pushes.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-241467</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          (<tt class="ph tt"
+            >Cloud NGFWs in Microsoft Azure environments only</tt
+          >) Fixed an issue where, on Panorama management servers, firewalls
+          connected through a public IP address did not automatically receive
+          content updates. This occurred when the Panorama server had the latest
+          content downloaded but the content information was not updated in the
+          contentinfo.xml file.
         </div>
       </td>
     </tr>

@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -19,21 +19,170 @@
   <tbody class="tbody">
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-308564</b></div>
+        <div class="p"><b class="ph b">PAN-325120</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue affects PAN-OS 11.1.14</tt>
+        </div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-15-known-and-addressed-issues/pan-os-11-1-15-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.15 Addressed Issues</a
+          >
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div dir="ltr" class="p">
+          On PA-415, PA-415-5G, PA-445, PA-455, and PA-455-5G platforms, certain
+          PAN-OS versions may cause intermittent connectivity issues on Eth1/1
+          SFP/RJ45 data port. Additionally, devices onboarded or managed via
+          Eth1/1 lose call-home connectivity post-upgrade. The dedicated
+          management port SFP or RJ45 are not affected.
+        </div>
+        <b class="ph b">Workaround</b>: Move the Eth1/1 connection to any other
+        dataport (Eth1/2 to 1/9). Devices managed via Eth1/1 require an on-site
+        administrator to manually move the connection from Eth1/1 to the
+        dedicated management port. Devices managed via Eth1/1 require an on-site
+        administrator to manually move the connection from Eth1/1 to the
+        dedicated management port.
+        <div dir="ltr" class="p">
+          On the following platforms, PoE ports will not supply power. Ethernet
+          traffic on PoE ports continues to function for devices that do not
+          require inline power.
+        </div>
+        <ul id="panos-known-issues-11.1.14_ul-nhq_f3r_gjc" class="ul">
+          <li dir="ltr" class="li">
+            <div dir="ltr" class="p">
+              Affected PoE ports on PA-415, PA-415-5G, PA-445: Eth1/6–Eth1/9
+            </div>
+          </li>
+          <li dir="ltr" class="li">
+            <div dir="ltr" class="p">
+              Affected PoE ports on PA-455, PA-455-5G: Eth1/5–Eth1/8
+            </div>
+          </li>
+        </ul>
+        <b class="ph b">Workaround</b>: If power is needed from impacted PoE
+        ports, downgrade to an unaffected PAN-OS version. See the
+        <a
+          class="xref"
+          href="http://security.paloaltonetworks.com"
+          title=""
+          data-scope="external"
+          data-format="html"
+          data-type=""
+          target="_blank"
+          >May Security Advisory</a
+        >
+        for additional mitigations.
+        <div class="p"><b class="ph b">All Affected PAN-OS Versions: </b></div>
+        <ul id="panos-known-issues-11.1.14_ul-n5c_kjr_gjc" class="ul">
+          <li class="li">
+            <div class="p">
+              <b class="ph b">11.1: </b>11.1.10-h23, 11.1.10-h24, 11.1.10-h25,
+              11.1.13-h4, 11.1.13-h5, 11.1.14
+            </div>
+          </li>
+          <li class="li">
+            <b class="ph b">11.2: </b>11.2.7-h12, 11.2.7-h13, 11.2.7-h14,
+            11.2.10-h5, 11.2.10-h6, 11.2.10-h7, 11.2.11
+          </li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-317755</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.16 Addressed Issues</a
+          >.
+        </div>
       </td>
       <td class="entry relcol">
         <div class="p">
-          Packets are dropped on SD-WAN interfaces if they require fragmentation
-          for an interface but have the
-          <span class="ph uicontrol">Don't Fragment (DF)</span> bit set. This
-          results in unexpected packet drops. This affects client to server
-          sessions when using SD-WAN for NGFW.
+          A selective push from Panorama to managed firewalls fail when plugin
+          configurations reference certain Panorama settings, such as
+          log-collector groups or access domains.
         </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314499</b></div>
+      </td>
+      <td class="entry relcol">
         <div class="p">
-          <b class="ph b">Workaround:</b> Allow fragmenting packets with DF bit
-          set (<span class="ph userinput"
-            >debug dataplane set ip4-ignore-df yes</span
-          >).
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">PAN-314624</b></div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See </tt
+          ><a
+            class="xref"
+            href="/content/techdocs/en_US/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 11.1.16 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts when you attempt to dump the Host Information Profile
+          (HIP) database using the
+          <span class="ph codeph">debug user-id dump hip-profile-database</span>
+          command. This occurs while the firewall is actively processing HIP
+          reports, such as logouts or updates. The command initially hangs and
+          times out before the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts.
         </div>
       </td>
     </tr>
@@ -46,22 +195,6 @@
         <div class="p">
           Traffic that is incorrectly identified as unknown-tcp/unknown-udp
           eventually drops due to an App-ID resource limitation issue.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-292202</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          The system logs repeatedly displayed the alert
-          <span class="ph systemoutput"
-            >Clearing snmpd.log due to log overflow</span
-          >
-          due to the SNMP counters rolling over. This is a benign message and
-          does not impact device functionality.
         </div>
       </td>
     </tr>
@@ -88,46 +221,12 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-286848</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          ECMP incorrectly balances sessions across links based on the
-          configured metric, which leads to an imbalance in traffic distribution
-          and results in traffic assignment shifting disproportionately to
-          routes with lower metrics.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-286496</b></div>
       </td>
       <td class="entry relcol">
         <div class="p">
           (<tt class="ph tt">NGFW Clusters</tt>) URL-continue and override
           continue selections will function like a general URL-block action.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-285894</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          If the Preserve Pre-NAT feature is enabled, dataplane crashes may
-          occur, which could result in firewall reboots.
-        </div>
-        <div class="p">
-          <b class="ph b">Workaround:</b> Disable the Preserve Pre-NAT feature
-          using the
-          <span class="ph userinput"
-            >set deviceconfig setting preserve-prenat-feature no</span
-          >
-          CLI command.
         </div>
       </td>
     </tr>
@@ -168,52 +267,6 @@
 
     <tr class="row">
       <td class="entry">
-        <div class="p"><b class="ph b">PAN-276920</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          URL filtering response pages may load slowly or fail to display when
-          users request websites that are blocked in the URL Filtering profile
-          (site access for the corresponding URL category is
-          <span class="ph uicontrol">block</span>,
-          <span class="ph uicontrol">continue</span>, or
-          <span class="ph uicontrol">override</span>) attached to the matching
-          Security policy rule. This occurs on an intermittent basis.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-275047</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          (<tt class="ph tt">VM-Series firewalls only</tt>) After an upgrade,
-          the firewall is unable to send logs to the Strata Logging Service
-          (SLS) when using a specific proxy server, and the SSL connection
-          status displays as failed when attempting to forward logs through the
-          web proxy.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-273158</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          (<tt class="ph tt">PA-7000 Series firewalls only</tt>) Due to an
-          incorrect configuration on the ASIC, receiving a mix of jumbo and
-          non-jumbo packets may cause silent packet drops or application
-          slowness.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row">
-      <td class="entry">
         <div class="p"><b class="ph b">PAN-262556</b></div>
       </td>
       <td class="entry relcol">
@@ -248,18 +301,6 @@
         <div class="p">
           In the event of an HSCI flap on an NGFW cluster node, traffic
           reconvergence takes three to four seconds.
-        </div>
-      </td>
-    </tr>
-
-    <tr class="row rowsep">
-      <td class="entry">
-        <div class="p"><b class="ph b">PAN-253963</b></div>
-      </td>
-      <td class="entry relcol">
-        <div class="p">
-          The auto commit job may take longer than expected to complete when the
-          Panorama management server is in Panorama or Log Collector mode.
         </div>
       </td>
     </tr>
@@ -511,7 +552,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs sql"> <span class="hljs-keyword">show</span> panorama-<span class="hljs-keyword">status</span></span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> show panorama-status</span></div></pre>
               <div class="p">
                 Verify the <span class="ph systemoutput">Connected</span> status
                 is <span class="ph systemoutput">no</span>.
@@ -527,7 +568,7 @@
               <pre
                 class="pre codeblock"
                 data-label="PRE CODEBLOCK"
-              ><div style="display: inline;"><span class="ph systemoutput hljs">admin&gt;</span><span class="ph userinput hljs nginx"> <span class="hljs-attribute">debug</span> software restart process management-server</span></div></pre>
+              ><div style="display: inline;"><span class="ph systemoutput">admin&gt;</span><span class="ph userinput"> debug software restart process management-server</span></div></pre>
             </div>
           </li>
         </ol>

@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -17,6 +17,37 @@
   </thead>
 
   <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PAN-337297</div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See</tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/ngfw/release-notes/12-1/pan-os-12-1-7-known-and-addressed-issues/pan-os-12-1-7-h6-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 12.1.7-h6 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        After upgrading to PAN-OS 12.1.7-h5, GlobalProtect app users who do not
+        have a cached portal configuration are unable to connect. After
+        successful authentication, the portal returns an empty response to the
+        getconfig.esp request, and the GlobalProtect app displays an "Invalid
+        portal" error. Users who have a previously cached portal configuration
+        are not affected.
+        <div class="p">
+          <b class="ph b">Workaround:</b> Upgrade to PAN-OS 12.1.7-h6, which
+          includes a fix for this issue.
+        </div>
+      </td>
+    </tr>
+
     <tr class="row">
       <td class="entry">
         <div class="p">PAN-330836</div>
@@ -44,8 +75,9 @@
 
     <tr class="row">
       <td class="entry">
+        <div class="p">PAN-317755</div>
         <div class="p">
-          PAN-317755<tt class="ph tt">This issue is now resolved. See</tt>
+          <tt class="ph tt">This issue is now resolved. See</tt>
           <a
             class="xref"
             href="/content/techdocs/en_US/ngfw/release-notes/12-1/pan-os-12-1-7-known-and-addressed-issues/pan-os-12-1-7-h1-addressed-issues.html"
@@ -69,6 +101,83 @@
           selective push as a temporary measure. Note that selective push
           attempts will continue to fail until you upgrade to the release that
           includes the fix.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PAN-314624</div>
+        <div class="p">
+          <tt class="ph tt">This issue is now resolved. See</tt>
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/ngfw/release-notes/12-1/pan-os-12-1-7-known-and-addressed-issues/pan-os-12-1-7-h2-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 12.1.7-h2 Addressed Issues</a
+          >
+          and
+          <a
+            class="xref"
+            href="/content/techdocs/en_US/ngfw/release-notes/12-1/pan-os-12-1-8-known-and-addressed-issues/pan-os-12-1-8-addressed-issues.html"
+            title=""
+            data-scope="local"
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >PAN-OS 12.1.8 Addressed Issues</a
+          >.
+        </div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          The
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts when you attempt to dump the Host Information Profile
+          (HIP) database using the
+          <span class="ph userinput"
+            >debug user-id dump hip-profile-database</span
+          >
+          command. This occurs while the firewall is actively processing HIP
+          reports, such as logouts or updates. The command initially hangs and
+          times out before the
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >useridd</a
+          >
+          process restarts.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row">
+      <td class="entry">
+        <div class="p">PAN-314499</div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          When Accumulation Proxy is enabled, HTTPS connections to some websites
+          may fail when the session traverses a site-to-site IPSec VPN tunnel
+          and the remote server's SYN-ACK packet does not include an MSS value.
         </div>
       </td>
     </tr>
@@ -167,9 +276,8 @@
       </td>
       <td class="entry relcol">
         <div class="p">
-          Draft for review: After you change the system mode on an M-700
-          appliance from Panorama mode to PAN-DB private cloud mode, the snmpd
-          process fails to work.
+          After you change the system mode on an M-700 appliance from Panorama
+          mode to PAN-DB private cloud mode, the snmpd process fails to work.
         </div>
       </td>
     </tr>

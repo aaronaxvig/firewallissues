@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -83,12 +83,12 @@
       <td class="entry"><div class="p">PAN-339281</div></td>
       <td class="entry relcol">
         <div class="p">
-          Fixed an issue where Anti-virus content packages do not appear under
+          Fixed an issue where Antivirus content packages do not appear under
           Device &gt; Dynamic Updates when you select Check Now on firewalls
           licensed exclusively with an Advanced Threat Prevention Plus add-on.
-          The web interface does not check for or display available Anti-virus
+          The web interface does not check for or display available Antivirus
           updates because it does not recognize the Advanced Threat Prevention
-          Plus license as a valid entitlement for Anti-virus content.
+          Plus license as a valid entitlement for Antivirus content.
         </div>
       </td>
     </tr>
@@ -195,11 +195,23 @@
     </tr>
 
     <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-296001</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where packets that had completed processing would not
+          be sent out, which occurred because an internal optimization mechanism
+          did not properly flush the transmit queue under certain traffic
+          conditions. With this fix, packets are consistently transmitted.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
       <td class="entry"><div class="p">PAN-289413</div></td>
       <td class="entry relcol">
         <div class="p">
-          Fixed an issue where dataplane interfaces went down and configurations
-          were lost after a reboot.
+          Fixed an issue where data plane interfaces went down and
+          configurations were lost after a reboot.
         </div>
       </td>
     </tr>

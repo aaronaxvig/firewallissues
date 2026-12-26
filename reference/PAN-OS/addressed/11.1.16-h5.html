@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -119,12 +119,12 @@
       <td class="entry"><div class="p">PAN-339281</div></td>
       <td class="entry relcol">
         <div class="p">
-          Fixed an issue where Anti-virus content packages do not appear under
+          Fixed an issue where Antivirus content packages do not appear under
           Device &gt; Dynamic Updates when you select Check Now on firewalls
           licensed exclusively with an Advanced Threat Prevention Plus add-on.
-          The web interface does not check for or display available Anti-virus
+          The web interface does not check for or display available Antivirus
           updates because it does not recognize the Advanced Threat Prevention
-          Plus license as a valid entitlement for Anti-virus content.
+          Plus license as a valid entitlement for Antivirus content.
         </div>
       </td>
     </tr>
@@ -311,11 +311,10 @@
       <td class="entry"><div class="p">PAN-333611</div></td>
       <td class="entry relcol">
         <div class="p">
-          (<tt class="ph tt">PA-3250 firewalls only</tt>) Fixed an issue where
-          firewalls experienced unexpected reboots and transitioned to a high
-          availability (HA) Non-Functional state, which was caused by
-          instability in dataplane processes. With this fix, the firewalls
-          maintain stable operation and HA functionality.
+          Fixed an issue where the dataplane or firewall restarted unexpectedly
+          due to a <span class="ph codeph">pan_task</span> process crash. With
+          this fix, the <span class="ph codeph">pan_task</span> process no
+          longer crashes, and the firewall maintains stable operation.
         </div>
       </td>
     </tr>
@@ -389,8 +388,8 @@
       <td class="entry relcol">
         <div class="p">
           Fixed an issue where the firewall experienced unexpected process
-          terminations, which resulted in an HA failover and led to the
-          dataplane becoming unresponsive.
+          terminations, which resulted in an HA failover and led to the data
+          plane becoming unresponsive.
         </div>
       </td>
     </tr>
@@ -552,6 +551,18 @@
     </tr>
 
     <tr class="row rowsep">
+      <td class="entry"><div class="p">PAN-296001</div></td>
+      <td class="entry relcol">
+        <div class="p">
+          Fixed an issue where packets that had completed processing would not
+          be sent out, which occurred because an internal optimization mechanism
+          did not properly flush the transmit queue under certain traffic
+          conditions. With this fix, packets are consistently transmitted.
+        </div>
+      </td>
+    </tr>
+
+    <tr class="row rowsep">
       <td class="entry"><div class="p">PAN-294172</div></td>
       <td class="entry relcol">
         <div class="p">
@@ -567,8 +578,8 @@
       <td class="entry"><div class="p">PAN-289413</div></td>
       <td class="entry relcol">
         <div class="p">
-          Fixed an issue where dataplane interfaces went down and configurations
-          were lost after a reboot.
+          Fixed an issue where data plane interfaces went down and
+          configurations were lost after a reboot.
         </div>
       </td>
     </tr>

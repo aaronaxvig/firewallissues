@@ -1,4 +1,4 @@
-<table class="table colsep rowsep table-striped">
+<table class="table colsep rowsep">
   <!--cq:include script="../../common/tablestack.jsp" /-->
 
   <colgroup>
@@ -17,6 +17,27 @@
   </thead>
 
   <tbody class="tbody">
+    <tr class="row">
+      <td class="entry">
+        <div class="p"><b class="ph b">—</b></div>
+      </td>
+      <td class="entry relcol">
+        <div class="p">
+          A fix was made to address
+          <a
+            class="xref"
+            href="https://security.paloaltonetworks.com/CVE-2026-0269"
+            title=""
+            data-scope="external"
+            data-format="html"
+            data-type=""
+            target="_blank"
+            >CVE-2026-0269</a
+          >.
+        </div>
+      </td>
+    </tr>
+
     <tr class="row">
       <td class="entry">
         <div class="p"><b class="ph b">PAN-304088</b></div>
@@ -199,14 +220,19 @@
       <td class="entry relcol">
         <div class="p">
           Fixed an issue where firewalls with the
-          <span class="ph uicontrol"
-            >Send handshake messages to CTD for inspection</span
+          <a
+            class="term"
+            href="#"
+            title=""
+            data-scope=""
+            data-format="dita"
+            data-type=""
+            target="_self"
+            >Send handshake messages to CTD for inspection</a
           >
-          setting enabled caused incorrect security policy rules to be matched.
-          Specifically, traffic not identified as openai-base or openai-chatgpt
-          applications was incorrectly matched by the
-          ALLOW-OPEN-AI-FULL-ACCESS-URLS-ALERTS rule. Additionally, the expected
-          response page for blocked URLs was not displayed.
+          setting enabled caused incorrect security policy rules to be matched
+          during the TLS handshake. Additionally, the expected response page for
+          blocked URLs was not displayed.
         </div>
       </td>
     </tr>
